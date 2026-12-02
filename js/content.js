@@ -1,0 +1,166 @@
+/*
+  TODO EL TEXTO DEL SITIO ESTÁ AQUÍ.
+  Para cambiar una frase, cambia el texto entre comillas.
+  Cada cosa tiene versión en español (es) y en inglés (en).
+  Para agregar una foto o un audio: pon el archivo en la carpeta /assets
+  y escribe su nombre en "foto" o "audio" (por ejemplo: "assets/tia.jpg").
+*/
+window.CONTENT = {
+
+  meses: {
+    es: ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
+    en: ['January','February','March','April','May','June','July','August','September','October','November','December']
+  },
+
+  // Cuántas casas (de 30) tienen luz cada mes. Las 3 casas de quienes no pueden volver nunca se prenden.
+  casasConLuz: [9, 8, 8, 8, 8, 12, 18, 14, 8, 8, 12, 27],
+
+  // Una frase corta por mes. Cámbienlas con detalles reales de la Parte 1.
+  frases: {
+    es: [
+      'Se acabó la fiesta. Las trocas regresan al norte.',
+      'Quedan los que viven aquí todo el año.',
+      'Alguien barre el patio de una casa que no es suya.',
+      'El calor de Tierra Caliente. El pueblo sigue su vida.',
+      'Llegan remesas, no personas.',
+      'Empiezan las vacaciones en Estados Unidos.',
+      'Vacaciones de verano. Regresan más familias.',
+      'Los del verano se van otra vez.',
+      'Fiestas patrias, con pocas casas abiertas.',
+      'En el norte ya se compran los boletos.',
+      'Se pintan fachadas. El pueblo se prepara.',
+      'Llegan todos. Pero algunas casas siguen oscuras.'
+    ],
+    en: [
+      'The party is over. The trucks head back north.',
+      'Only the year-round residents remain.',
+      'Someone sweeps the patio of a house that isn’t theirs.',
+      'Tierra Caliente heat. The town goes on.',
+      'Money arrives, people don’t.',
+      'Summer vacation starts in the US.',
+      'Summer break. More families come back.',
+      'The summer visitors leave again.',
+      'Independence Day, with few houses open.',
+      'Up north, people are buying tickets.',
+      'Façades get painted. The town gets ready.',
+      'Everyone arrives. But some houses stay dark.'
+    ]
+  },
+
+  /*
+    LAS HISTORIAS DE LAS CASAS.
+    tipo: "vive" (vive en Huetamo), "regresa" (regresa cada año), "cada5" (regresa cada varios años),
+          "segunda" (nació en EE. UU.), "novuelve" (no puede volver: casa oscura, SIN nombre ni foto).
+    pendiente: true = todavía falta la entrevista.
+  */
+  historias: [
+    { id: 'tia', tipo: 'vive', foto: '', audio: '', pendiente: true,
+      quien: { es: 'Una tía que se queda', en: 'An aunt who stays' },
+      rol: { es: 'Vive en Huetamo todo el año', en: 'Lives in Huetamo year-round' },
+      cita: { es: 'Pendiente: una frase de la entrevista con la tía.', en: 'Coming soon: a line from the interview with the aunt.' } },
+    { id: 'madre', tipo: 'regresa', foto: '', audio: '',
+      quien: { es: 'Una madre que regresa', en: 'A mother who returns' },
+      rol: { es: 'Vive en EE. UU. Regresa cada diciembre', en: 'Lives in the US. Returns every December' },
+      cita: { es: 'Llegan todos los familiares de acá de Estados Unidos. Llegamos, me incluyo, porque mi casa siempre está sola.',
+              en: 'All the relatives come from here in the United States. We come, I include myself, because my house is always empty.' } },
+    { id: 'padre', tipo: 'regresa', foto: '', audio: '',
+      quien: { es: 'Un padre que regresa', en: 'A father who returns' },
+      rol: { es: 'Vive en EE. UU. Regresa cada diciembre', en: 'Lives in the US. Returns every December' },
+      cita: { es: 'Ya nos acostumbramos a vivir en Estados Unidos.', en: 'We’ve gotten used to living in the United States.' } },
+    { id: 'cada5', tipo: 'cada5', foto: '', audio: '', pendiente: true,
+      quien: { es: 'Alguien que regresa cada cinco años', en: 'Someone who returns every five years' },
+      rol: { es: 'Regresar cuesta', en: 'Going back is expensive' },
+      cita: { es: 'Pendiente: entrevista.', en: 'Coming soon: interview.' } },
+    { id: 'segunda', tipo: 'segunda', foto: '', audio: '', pendiente: true,
+      quien: { es: 'Una hija de migrantes', en: 'A daughter of migrants' },
+      rol: { es: 'Nació en EE. UU. Visita en verano y en diciembre', en: 'Born in the US. Visits in summer and December' },
+      cita: { es: 'Pendiente: ¿Kim o Luna?', en: 'Coming soon: Kim or Luna?' } },
+    { id: 'novuelve', tipo: 'novuelve', foto: '', audio: '', pendiente: true,
+      quien: { es: 'Alguien que no puede volver', en: 'Someone who can’t go back' },
+      rol: { es: 'Anónimo. Su casa no se prende ni en diciembre', en: 'Anonymous. Their house stays dark even in December' },
+      cita: { es: 'Pendiente: una frase, sin nombre y sin foto.', en: 'Coming soon: one line, no name and no photo.' } }
+  ],
+
+  // La misma casa en noviembre y en diciembre. Pongan aquí las fotos de la tía.
+  mismaCasa: { antes: '', despues: '' },
+
+  definiciones: {
+    primera: {
+      es: { t: 'Primera generación', d: 'Nació en Huetamo y se fue. Regresa a un lugar que fue su casa. El pueblo cambió, y ella también.' },
+      en: { t: 'First generation', d: 'Born in Huetamo, then left. Returns to a place that was home. The town changed, and so did they.' }
+    },
+    segunda: {
+      es: { t: 'Segunda generación', d: 'Nació en Estados Unidos. Huetamo es la tierra de sus papás. La conoce de visita.' },
+      en: { t: 'Second generation', d: 'Born in the United States. Huetamo is their parents’ land. They know it as a visitor.' }
+    }
+  },
+
+  quiz: [
+    { es: ['¿Dónde vives la mayor parte del año?', ['En Huetamo', 'Fuera, pero crecí allá', 'Fuera, nunca he vivido allá']],
+      en: ['Where do you live most of the year?', ['In Huetamo', 'Elsewhere, but I grew up there', 'Elsewhere, I never lived there']] },
+    { es: ['Cuando vas, ¿dónde te quedas?', ['En mi casa, donde vivo', 'En la casa de la familia que está sola', 'En un hotel o casa rentada']],
+      en: ['When you go, where do you stay?', ['In my home, where I live', 'In the family house that sits empty', 'In a hotel or rental']] },
+    { es: ['¿Cuándo vas?', ['Estoy ahí todo el año', 'Casi siempre en diciembre', 'Solo para la feria o una fiesta']],
+      en: ['When do you go?', ['I’m there all year', 'Usually in December', 'Only for the feria or a party']] },
+    { es: ['¿Sabes el nombre de quien te vende en el mercado?', ['Sí, y conozco a su familia', 'De algunos', 'No']],
+      en: ['Do you know the name of who sells to you at the market?', ['Yes, and I know their family', 'Some of them', 'No']] },
+    { es: ['¿Tomas fotos del pueblo para enseñarlas?', ['Casi nunca', 'A veces', 'Muchas, y las subo a redes']],
+      en: ['Do you take photos of the town to show people?', ['Hardly ever', 'Sometimes', 'Lots, and I post them']] },
+    { es: ['¿Sabes cómo está Huetamo en julio?', ['Sí, lo vivo', 'Me cuentan', 'Ni idea']],
+      en: ['Do you know what Huetamo is like in July?', ['Yes, I live it', 'People tell me', 'No idea']] },
+    { es: ['¿En qué gastas más cuando estás ahí?', ['En lo de todos los días', 'En regalos y comida para la familia', 'En fiestas, salidas y recuerdos']],
+      en: ['What do you spend the most on there?', ['Everyday things', 'Gifts and food for family', 'Parties, outings and souvenirs']] },
+    { es: ['¿Qué sientes cuando llegas?', ['Nada especial, es un día normal', 'Que regreso a casa', 'Que estoy de vacaciones']],
+      en: ['How do you feel when you arrive?', ['Nothing special, it’s a normal day', 'That I’m coming home', 'That I’m on vacation']] }
+  ],
+
+  resultados: {
+    es: {
+      vacio: ['Contesta para ver dónde caes.', ''],
+      residente: ['Residente.', 'Vives el pueblo todo el año. Ves lo que pasa cuando los demás se van.'],
+      visitante: ['Visitante.', 'Regresas a casa, pero ya no vives ahí. El pueblo es tuyo y también te recibe como visita.'],
+      turista: ['Turista en tu propia tierra.', 'Huetamo es tu raíz, pero lo vives como un viaje. La pregunta es qué dejas cuando te vas.']
+    },
+    en: {
+      vacio: ['Answer to see where you land.', ''],
+      residente: ['Resident.', 'You live the town all year. You see what happens when everyone leaves.'],
+      visitante: ['Visitor.', 'You go home, but you don’t live there anymore. The town is yours, and it also welcomes you as a guest.'],
+      turista: ['Tourist in your own land.', 'Huetamo is your root, but you live it as a trip. The question is what you leave behind.']
+    }
+  },
+
+  quiero: {
+    es: [['Consentir a mi familia', 'consentir a mi familia'], ['Darme un gusto', 'darme un gusto'], ['Descansar', 'descansar'], ['Celebrar algo', 'celebrar algo']],
+    en: [['Treat my family', 'treat my family'], ['Treat myself', 'treat myself'], ['Rest', 'rest'], ['Celebrate something', 'celebrate something']]
+  },
+
+  // Cada "me gusta" apunta a un lugar del directorio (por su id).
+  meGusta: {
+    es: [['Comer rico', 'comer rico', 'fonda'], ['El agua', 'el agua', 'huingo'], ['La naturaleza', 'la naturaleza', 'huarimio'],
+         ['Estrenar ropa o zapatos', 'estrenar', 'tienda'], ['Dar regalos', 'dar regalos', 'regalos'], ['Nadar con amigos', 'nadar con amigos', 'balnearios']],
+    en: [['Good food', 'good food', 'fonda'], ['Water', 'water', 'huingo'], ['Nature', 'nature', 'huarimio'],
+         ['New clothes or shoes', 'new clothes', 'tienda'], ['Giving gifts', 'giving gifts', 'regalos'], ['Swimming with friends', 'swimming with friends', 'balnearios']]
+  },
+
+  // DIRECTORIO. confirmado: false = falta confirmar con gente de Huetamo.
+  directorio: [
+    { id: 'huingo', confirmado: false, es: ['Aguas termales', 'Balneario Huingo', 'Agua termal en Tierra Caliente.'], en: ['Hot springs', 'Balneario Huingo', 'Hot spring water in Tierra Caliente.'] },
+    { id: 'balnearios', confirmado: false, es: ['Para nadar', 'Balnearios de Quenchendio y La Libertad', 'Balnearios del municipio.'], en: ['Swimming', 'Quenchendio and La Libertad pools', 'Swimming spots in the municipality.'] },
+    { id: 'huarimio', confirmado: false, es: ['Naturaleza', 'Grutas de Huarimio', 'Cuevas cerca de Huetamo.'], en: ['Nature', 'Grutas de Huarimio', 'Caves near Huetamo.'] },
+    { id: 'chihuero', confirmado: false, es: ['Turismo comunitario', 'Parador de El Chihuero', 'Proyecto de la comunidad pirinda en la presa. Todavía en construcción.'], en: ['Community tourism', 'El Chihuero stop', 'A Pirinda community project at the dam. Still being built.'] },
+    { id: 'fonda', confirmado: false, es: ['Comida', '[Fonda de comida típica]', 'Uchepos, tamales, pozole. Falta el nombre.'], en: ['Food', '[Local food stand]', 'Uchepos, tamales, pozole. Name to come.'] },
+    { id: 'tienda', confirmado: false, es: ['Ropa y zapatos', '[Tienda del centro]', 'Una tienda local que abre todo el año. Falta el nombre.'], en: ['Clothes and shoes', '[Shop downtown]', 'A local shop open all year. Name to come.'] },
+    { id: 'regalos', confirmado: false, es: ['Regalos', '[Tienda de regalos]', 'Artesanía o regalos de la región. Falta el nombre.'], en: ['Gifts', '[Gift shop]', 'Regional crafts or gifts. Name to come.'] }
+  ],
+
+  fuentes: [
+    'Culler, Jonathan. “The Semiotics of Tourism.” American Journal of Semiotics, 1981.',
+    'Graburn, Nelson. “Tourism: The Sacred Journey.” Hosts and Guests, ed. Valene Smith, 1989.',
+    'Hirai, Shinji. Economía política de la nostalgia. 2009.',
+    'Lopez, Sarah Lynn. The Remittance Landscape: Spaces of Migration in Rural Mexico and Urban USA. University of Chicago Press, 2015.',
+    'Mazorra, Álvaro, Jordi Nofre y Manuel Garcia-Ruiz. “The Interplay between Gentrification and Touristification as the Main Driver of the Suburbanization of Poverty in Contemporary Madrid.”',
+    'Urry, John, y Jonas Larsen. The Tourist Gaze 3.0. 2011.',
+    'Wiseman, Adam. Arquitectura Libre (fotografía).',
+    'Entrevistas: una madre y un padre que regresan cada diciembre (2026). Más entrevistas pendientes.'
+  ]
+};
