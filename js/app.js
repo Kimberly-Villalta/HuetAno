@@ -79,9 +79,9 @@
   /* ---------- houses ---------- */
   const rows = [{ n: 11, b: 50, s: .72 }, { n: 10, b: 28, s: .86 }, { n: 9, b: 4, s: 1 }];
   const never = new Set([4, 17, 25]);
-  const storyAt = { 9: 'tia', 2: 'madre', 21: 'padre', 13: 'cada5', 27: 'segunda', 17: 'novuelve' };
-  const fixedRank = { 9: 0, 2: 20, 21: 22, 13: 25, 27: 15 };
-  const free = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,19,21,23,24,26].sort((a, b) => (a * 7 % 11) - (b * 7 % 11));
+  const storyAt = { 9: 'tia', 6: 'rentada', 2: 'madre', 21: 'padre', 27: 'segunda', 17: 'novuelve' };
+  const fixedRank = { 9: 0, 6: 1, 2: 20, 21: 22, 27: 15 };
+  const free = [2,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,19,21,23,24,25,26].sort((a, b) => (a * 7 % 11) - (b * 7 % 11));
   const tones = ['#4a3d5c', '#3d4a63', '#5b4152', '#3f5552', '#4d4560'];
   const houses = [];
   {
@@ -93,7 +93,7 @@
         const sid = storyAt[i];
         houses.push({ rank, never: never.has(i), sid });
         const tag = sid ? 'button type="button"' : 'span aria-hidden="true"';
-        html += `<${tag} class="house${sid ? ' story' : ''}${never.has(i) ? ' never' : ''}" data-i="${i}" style="left:${left.toFixed(1)}%;bottom:${r.b}%;--s:${r.s}">` +
+        html += `<${tag} class="house${sid ? ' story' : ''}${sid === 'rentada' ? ' rent' : ''}${never.has(i) ? ' never' : ''}" data-i="${i}" style="left:${left.toFixed(1)}%;bottom:${r.b}%;--s:${r.s}">` +
           `<span class="roof"></span><span class="body" style="background:${tones[i % 5]}"><span class="win"></span><span class="door"></span></span>${sid ? '<span class="mark"></span>' : ''}</${sid ? 'button' : 'span'}>`;
         i++;
       }
@@ -160,15 +160,18 @@
     const hidePhoto = s.tipo === 'novuelve';
     $('#storyimg').innerHTML = hidePhoto
       ? `<svg viewBox="0 0 800 600" role="img" aria-label="${lang === 'es' ? 'Una casa oscura' : 'A dark house'}"><rect width="800" height="600" fill="#15121c"/><rect x="250" y="230" width="300" height="220" fill="#241d33"/><polygon points="230,230 400,120 570,230" fill="#2f2540"/><rect x="300" y="290" width="70" height="60" fill="#0d0b14" stroke="#6d6478" stroke-dasharray="6 6" stroke-width="3"/></svg>`
-      : photoOr(s.foto, houseSVG(true) + `<span class="pending">${lang === 'es' ? 'Foto pendiente' : 'Photo coming soon'}</span>`);
+      : photoOr(s.foto, houseSVG(s.tipo !== 'rentada') + `<span class="pending">${lang === 'es' ? 'Foto pendiente' : 'Photo coming soon'}</span>`);
     $('#storyrole').textContent = s.rol[lang];
     $('#storywho').textContent = s.quien[lang];
     const q = $('#storyquote');
     q.textContent = s.pendiente ? s.cita[lang] : `“${s.cita[lang]}”`;
     q.classList.toggle('pend', !!s.pendiente);
-    $('#storyaudio').innerHTML = s.audio
-      ? `<audio controls preload="none" src="${esc(s.audio)}"></audio>`
-      : `<p class="note">${lang === 'es' ? 'Audio con subtítulos: pendiente.' : 'Captioned audio: coming soon.'}</p>`;
+    const q2 = $('#storyquote2');
+    q2.hidden = !s.cita2; q2.textContent = s.cita2 ? `“${s.cita2[lang]}”` : '';
+    const nota = s.nota && s.nota[lang];
+    $('#storyaudio').innerHTML = (s.audio
+      ? `<audio controls preload="none" src="${esc(s.audio)}" aria-label="${lang === 'es' ? 'Escuchar' : 'Listen'}"></audio>`
+      : '') + (nota ? `<p class="note">${esc(nota)}</p>` : '');
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
   }
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
@@ -192,7 +195,7 @@
   function renderDefs() {
     $('#defs').innerHTML = ['primera', 'segunda'].map((k) => {
       const d = C.definiciones[k][lang];
-      return `<article class="def"><h3>${esc(d.t)}</h3><p>${esc(d.d)}</p></article>`;
+      return `<article class="def"><h3>${esc(d.t)}</h3><p>${esc(d.d)}</p>${d.voz ? `<p class="voz">“${esc(d.voz)}”</p>` : ''}</article>`;
     }).join('');
   }
   function renderQuiz() {
@@ -246,8 +249,9 @@
   $('#quiero').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { want = +b.dataset.k; renderPlanner(); } });
   $('#megusta').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { like = +b.dataset.k; renderPlanner(); } });
 
+  function renderEcon() { const e = C.citaEconomia; $('#econquote').textContent = `“${e[lang]}”`; $('#econwho').textContent = '— ' + e.quien[lang]; }
   function renderSources() { $('#fuenteslist').innerHTML = C.fuentes.map((f) => `<li>${esc(f)}</li>`).join(''); }
 
-  function renderAll() { renderMonth(); renderCompares(); renderDefs(); renderQuiz(); renderPlanner(); renderSources(); }
+  function renderAll() { renderMonth(); renderCompares(); renderDefs(); renderQuiz(); renderPlanner(); renderEcon(); renderSources(); }
   applyLang();
 }

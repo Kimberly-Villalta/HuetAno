@@ -54,31 +54,41 @@ window.CONTENT = {
     pendiente: true = todavía falta la entrevista.
   */
   historias: [
-    { id: 'tia', tipo: 'vive', foto: '', audio: '', pendiente: true,
+    { id: 'tia', tipo: 'vive', foto: '', audio: '',
       quien: { es: 'Una tía que se queda', en: 'An aunt who stays' },
       rol: { es: 'Vive en Huetamo todo el año', en: 'Lives in Huetamo year-round' },
-      cita: { es: 'Pendiente: una frase de la entrevista con la tía.', en: 'Coming soon: a line from the interview with the aunt.' } },
+      cita: { es: 'Los cambios que hay en huetamo es que se oye la alegria la fiesta en cada casa donde yegan sus familiares de los Estados Unidos.',
+              en: 'The change in Huetamo is that you hear the joy, the party, in every house where family arrives from the United States.' },
+      cita2: { es: 'Y si la Expo feria se hizo para los paisanos que vienen en diciembre tengan esque distraerse.',
+               en: 'And yes, the Expo Feria was made so the paisanos who come in December have something to do.' } },
+    { id: 'rentada', tipo: 'rentada', foto: '', audio: '',
+      quien: { es: 'Una casa rentada', en: 'A rented house' },
+      rol: { es: 'Lo cuenta la tía que se queda', en: 'As told by the aunt who stays' },
+      cita: { es: 'casas solitas no hay muchas xque las rentan las personas que se ban para Estados Unidos Para que no seles destruyan sus casitas para que cuando diosito les de licencia de regresar encuentren sus casitas casi ta bien',
+              en: 'There aren’t many empty houses, because the people who leave for the United States rent them out so their little houses don’t fall apart, so that when God gives them leave to return, they find their houses almost fine.' } },
     { id: 'madre', tipo: 'regresa', foto: '', audio: '',
       quien: { es: 'Una madre que regresa', en: 'A mother who returns' },
-      rol: { es: 'Vive en EE. UU. Regresa cada diciembre', en: 'Lives in the US. Returns every December' },
+      rol: { es: 'Primera generación. Regresa cada diciembre', en: 'First generation. Returns every December' },
       cita: { es: 'Llegan todos los familiares de acá de Estados Unidos. Llegamos, me incluyo, porque mi casa siempre está sola.',
               en: 'All the relatives come from here in the United States. We come, I include myself, because my house is always empty.' } },
     { id: 'padre', tipo: 'regresa', foto: '', audio: '',
       quien: { es: 'Un padre que regresa', en: 'A father who returns' },
-      rol: { es: 'Vive en EE. UU. Regresa cada diciembre', en: 'Lives in the US. Returns every December' },
+      rol: { es: 'Primera generación. Regresa cada diciembre', en: 'First generation. Returns every December' },
       cita: { es: 'Ya nos acostumbramos a vivir en Estados Unidos.', en: 'We’ve gotten used to living in the United States.' } },
-    { id: 'cada5', tipo: 'cada5', foto: '', audio: '', pendiente: true,
-      quien: { es: 'Alguien que regresa cada cinco años', en: 'Someone who returns every five years' },
-      rol: { es: 'Regresar cuesta', en: 'Going back is expensive' },
-      cita: { es: 'Pendiente: entrevista.', en: 'Coming soon: interview.' } },
-    { id: 'segunda', tipo: 'segunda', foto: '', audio: '', pendiente: true,
-      quien: { es: 'Una hija de migrantes', en: 'A daughter of migrants' },
-      rol: { es: 'Nació en EE. UU. Visita en verano y en diciembre', en: 'Born in the US. Visits in summer and December' },
-      cita: { es: 'Pendiente: ¿Kim o Luna?', en: 'Coming soon: Kim or Luna?' } },
-    { id: 'novuelve', tipo: 'novuelve', foto: '', audio: '', pendiente: true,
-      quien: { es: 'Alguien que no puede volver', en: 'Someone who can’t go back' },
-      rol: { es: 'Anónimo. Su casa no se prende ni en diciembre', en: 'Anonymous. Their house stays dark even in December' },
-      cita: { es: 'Pendiente: una frase, sin nombre y sin foto.', en: 'Coming soon: one line, no name and no photo.' } }
+    { id: 'segunda', tipo: 'segunda', foto: '', audio: 'assets/prima-segunda-gen.m4a', idiomaAudio: 'en',
+      quien: { es: 'Una prima', en: 'A cousin' },
+      rol: { es: 'Segunda generación. Nació en EE. UU.', en: 'Second generation. Born in the US' },
+      cita: { es: 'Para ellos es el lugar donde pasaron su niñez. Para mí, es un lugar donde me reconecto con las raíces de mi familia.',
+              en: 'For them, it’s the place where they spent their childhood. For me, it’s a place where I get to reconnect with my family roots.' },
+      cita2: { es: 'A veces sí me he sentido como de afuera, porque crecí en Estados Unidos.',
+               en: 'Sometimes, yes, I have felt like an outsider, since I grew up in the United States.' },
+      nota: { es: 'Habla en inglés. Traducción nuestra.', en: '' } },
+    { id: 'novuelve', tipo: 'novuelve', foto: '', audio: '',
+      quien: { es: 'Alguien que no ha podido volver', en: 'Someone who hasn’t been able to go back' },
+      rol: { es: '26 años sin regresar a Huetamo. Su casa no se prende ni en diciembre', en: '26 years without going back. The house stays dark even in December' },
+      cita: { es: 'Pues ir a ver a mis padres, al panteón, porque ya no existen, ya no están vivos.',
+              en: 'Well, go see my parents at the cemetery, because they’re gone, they’re no longer alive.' },
+      cita2: { es: 'Como si apenas me hubiera venido ayer para acá.', en: 'As if I had only come over here yesterday.' } }
   ],
 
   // La misma casa en noviembre y en diciembre. Pongan aquí las fotos de la tía.
@@ -86,12 +96,12 @@ window.CONTENT = {
 
   definiciones: {
     primera: {
-      es: { t: 'Primera generación', d: 'Nació en Huetamo y se fue. Regresa a un lugar que fue su casa. El pueblo cambió, y ella también.' },
-      en: { t: 'First generation', d: 'Born in Huetamo, then left. Returns to a place that was home. The town changed, and so did they.' }
+      es: { t: 'Primera generación', d: 'Nació en Huetamo y se fue. Regresa a un lugar que fue su casa. El pueblo cambió, y ella también.', voz: 'Ahí nací, ahí crecí, fui a la escuela.' },
+      en: { t: 'First generation', d: 'Born in Huetamo, then left. Returns to a place that was home. The town changed, and so did they.', voz: 'I was born there, I grew up there, I went to school there.' }
     },
     segunda: {
-      es: { t: 'Segunda generación', d: 'Nació en Estados Unidos. Huetamo es la tierra de sus papás. La conoce de visita.' },
-      en: { t: 'Second generation', d: 'Born in the United States. Huetamo is their parents’ land. They know it as a visitor.' }
+      es: { t: 'Segunda generación', d: 'Nació en Estados Unidos. Huetamo es la tierra de sus papás. La conoce de visita.', voz: 'Todavía estoy aprendiendo sobre Huetamo.' },
+      en: { t: 'Second generation', d: 'Born in the United States. Huetamo is their parents’ land. They know it as a visitor.', voz: 'I’m still learning about Huetamo.' }
     }
   },
 
@@ -129,6 +139,13 @@ window.CONTENT = {
     }
   },
 
+  // Cita de la tía para la sección #HuetAño (tal como la escribió).
+  citaEconomia: {
+    es: 'Y se yena el mercado las tiendas los restaurantes y el tianguis [...] y suben muchos los presios y asi quedan yamo bajan al precio normal',
+    en: 'And the market, the shops, the restaurants and the tianguis fill up [...] and prices go way up and stay that way until they drop back to normal.',
+    quien: { es: 'Una tía que vive en Huetamo', en: 'An aunt who lives in Huetamo' }
+  },
+
   quiero: {
     es: [['Consentir a mi familia', 'consentir a mi familia'], ['Darme un gusto', 'darme un gusto'], ['Descansar', 'descansar'], ['Celebrar algo', 'celebrar algo']],
     en: [['Treat my family', 'treat my family'], ['Treat myself', 'treat myself'], ['Rest', 'rest'], ['Celebrate something', 'celebrate something']]
@@ -148,7 +165,7 @@ window.CONTENT = {
     { id: 'balnearios', confirmado: false, es: ['Para nadar', 'Balnearios de Quenchendio y La Libertad', 'Balnearios del municipio.'], en: ['Swimming', 'Quenchendio and La Libertad pools', 'Swimming spots in the municipality.'] },
     { id: 'huarimio', confirmado: false, es: ['Naturaleza', 'Grutas de Huarimio', 'Cuevas cerca de Huetamo.'], en: ['Nature', 'Grutas de Huarimio', 'Caves near Huetamo.'] },
     { id: 'chihuero', confirmado: false, es: ['Turismo comunitario', 'Parador de El Chihuero', 'Proyecto de la comunidad pirinda en la presa. Todavía en construcción.'], en: ['Community tourism', 'El Chihuero stop', 'A Pirinda community project at the dam. Still being built.'] },
-    { id: 'fonda', confirmado: false, es: ['Comida', '[Fonda de comida típica]', 'Uchepos, tamales, pozole. Falta el nombre.'], en: ['Food', '[Local food stand]', 'Uchepos, tamales, pozole. Name to come.'] },
+    { id: 'fonda', confirmado: false, es: ['Comida', '[Fonda de comida típica]', 'Toqueres, uchepos, panochas, aporreado, chorizo. Falta el nombre.'], en: ['Food', '[Local food stand]', 'Toqueres, uchepos, panochas, aporreado, chorizo. Name to come.'] },
     { id: 'tienda', confirmado: false, es: ['Ropa y zapatos', '[Tienda del centro]', 'Una tienda local que abre todo el año. Falta el nombre.'], en: ['Clothes and shoes', '[Shop downtown]', 'A local shop open all year. Name to come.'] },
     { id: 'regalos', confirmado: false, es: ['Regalos', '[Tienda de regalos]', 'Artesanía o regalos de la región. Falta el nombre.'], en: ['Gifts', '[Gift shop]', 'Regional crafts or gifts. Name to come.'] }
   ],
@@ -161,6 +178,6 @@ window.CONTENT = {
     'Mazorra, Álvaro, Jordi Nofre y Manuel Garcia-Ruiz. “The Interplay between Gentrification and Touristification as the Main Driver of the Suburbanization of Poverty in Contemporary Madrid.”',
     'Urry, John, y Jonas Larsen. The Tourist Gaze 3.0. 2011.',
     'Wiseman, Adam. Arquitectura Libre (fotografía).',
-    'Entrevistas: una madre y un padre que regresan cada diciembre (2026). Más entrevistas pendientes.'
+    'Entrevistas (noviembre y diciembre de 2026): una madre y un padre que regresan cada diciembre; una tía que vive en Huetamo todo el año (respuestas escritas, citadas tal como las escribió); una prima de segunda generación; una persona que no ha podido volver en 26 años (anónima).'
   ]
 };
