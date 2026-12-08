@@ -62,54 +62,54 @@ window.CONTENT = {
     pendiente: true = todavía falta la entrevista.
   */
   historias: [
-    { id: 'tia', etiqueta: { es: 'La tía', en: 'The aunt' }, tipo: 'vive', foto: '', audio: '',
-      quien: { es: 'Una tía que se queda', en: 'An aunt who stays' },
+    { id: 'tia', etiqueta: { es: 'Doraly', en: 'Doraly' }, gen: { es: 'residente', en: 'resident' }, tipo: 'vive', foto: '', audio: '',
+      quien: { es: 'Doraly', en: 'Doraly' },
       rol: { es: 'Vive en Huetamo todo el año', en: 'Lives in Huetamo year-round' },
       cita: { es: 'Los cambios que hay en huetamo es que se oye la alegria la fiesta en cada casa donde yegan sus familiares de los Estados Unidos.',
               en: 'The change in Huetamo is that you hear the joy, the party, in every house where family arrives from the United States.' },
       cita2: { es: 'Y si la Expo feria se hizo para los paisanos que vienen en diciembre tengan esque distraerse.',
                en: 'And yes, the Expo Feria was made so the paisanos who come in December have something to do.' } },
-    { id: 'rentada', etiqueta: { es: 'Casa rentada', en: 'Rented house' }, tipo: 'rentada', foto: '', audio: '',
+    { id: 'rentada', etiqueta: { es: 'Casa rentada', en: 'Rented house' }, gen: { es: 'según Doraly', en: 'per Doraly' }, tipo: 'rentada', foto: '', audio: '',
       quien: { es: 'Una casa rentada', en: 'A rented house' },
-      rol: { es: 'Lo cuenta la tía que se queda', en: 'As told by the aunt who stays' },
+      rol: { es: 'Lo cuenta Doraly, que vive en Huetamo', en: 'As told by Doraly, who lives in Huetamo' },
       cita: { es: 'casas solitas no hay muchas xque las rentan las personas que se ban para Estados Unidos Para que no seles destruyan sus casitas para que cuando diosito les de licencia de regresar encuentren sus casitas casi ta bien',
               en: 'There aren’t many empty houses, because the people who leave for the United States rent them out so their little houses don’t fall apart, so that when God gives them leave to return, they find their houses almost fine.' } },
-    { id: 'madre', etiqueta: { es: 'La mamá', en: 'The mom' }, tipo: 'regresa', foto: '', clips: [
+    { id: 'madre', etiqueta: { es: 'Maricela', en: 'Maricela' }, gen: { es: '1.ª gen', en: '1st gen' }, tipo: 'regresa', foto: '', clips: [
       { audio: 'assets/voces/madre-sola.m4a', es: 'Llegamos, me incluyo, porque mi casa siempre está sola, y ya cuando llegamos pues es más bonito porque llegan muchas familias y las casas están más llenas.', en: 'We come, I include myself, because my house is always empty, and when we arrive it’s nicer because many families come and the houses are fuller.' },
       { audio: 'assets/voces/madre-feria.m4a', es: 'En diciembre se pone muy bonito por la feria, los bailes, los grupos que llegan a tocar.', en: 'In December it gets really beautiful with the feria, the dances, the bands that come to play.' },
       { audio: 'assets/voces/madre-calles.m4a', es: 'Arreglan las calles, adornan las calles y todo se ve muy bonito.', en: 'They fix the streets, they decorate the streets, and everything looks beautiful.' }
     ],
-      quien: { es: 'Una madre que regresa', en: 'A mother who returns' },
+      quien: { es: 'Maricela', en: 'Maricela' },
       rol: { es: 'Primera generación. Regresa cada diciembre', en: 'First generation. Returns every December' },
       cita: { es: 'Llegan todos los familiares de acá de Estados Unidos. Llegamos, me incluyo, porque mi casa siempre está sola.',
               en: 'All the relatives come from here in the United States. We come, I include myself, because my house is always empty.' } },
-    { id: 'padre', etiqueta: { es: 'El papá', en: 'The dad' }, tipo: 'regresa', foto: '', clips: [
+    { id: 'padre', etiqueta: { es: 'Margarito', en: 'Margarito' }, gen: { es: '1.ª gen', en: '1st gen' }, tipo: 'regresa', foto: '', clips: [
       { audio: 'assets/voces/padre-vacaciones.m4a', es: 'Siento que estoy de vacaciones porque ya nos acostumbramos a vivir en Estados Unidos.', en: 'I feel like I’m on vacation, because we’ve gotten used to living in the United States.' },
       { audio: 'assets/voces/padre-expo.m4a', es: 'Como la Expo Feria Huetamo que se hace cada año en nuestro pueblo, y las fiestas, como eventos de grupos musicales famosos.', en: 'Like the Expo Feria Huetamo held every year in our town, and the parties, like shows by famous bands.' }
     ],
-      quien: { es: 'Un padre que regresa', en: 'A father who returns' },
+      quien: { es: 'Margarito', en: 'Margarito' },
       rol: { es: 'Primera generación. Regresa cada diciembre', en: 'First generation. Returns every December' },
       cita: { es: 'Ya nos acostumbramos a vivir en Estados Unidos.', en: 'We’ve gotten used to living in the United States.' } },
-    { id: 'segunda', etiqueta: { es: 'La prima', en: 'The cousin' }, tipo: 'segunda', foto: '', clips: [
+    { id: 'segunda', etiqueta: { es: 'María', en: 'María' }, gen: { es: '2.ª gen', en: '2nd gen' }, tipo: 'segunda', foto: '', clips: [
       { audio: 'assets/voces/prima-ellos.m4a', tr: 'Para ellos es el lugar donde pasaron su niñez. Para mí, es un lugar donde me reconecto con las raíces de mi familia y entiendo más de dónde vengo.', es: 'For them, it’s the place where they spent their childhood. For me, it’s a place where I get to reconnect with my family roots and understand more about my background.', en: 'For them, it’s the place where they spent their childhood. For me, it’s a place where I get to reconnect with my family roots and understand more about my background.' },
       { audio: 'assets/voces/prima-afuera.m4a', tr: 'Me he sentido como de afuera porque crecí en Estados Unidos. Hay cosas que no conozco tanto como la gente que ha vivido en Huetamo toda su vida.', es: 'I have felt personally being an outsider since I grew up in the United States. There are certain things that I’m not as familiar with compared to people who have lived in Huetamo their whole entire lives.', en: 'I have felt personally being an outsider since I grew up in the United States. There are certain things that I’m not as familiar with compared to people who have lived in Huetamo their whole entire lives.' },
       { audio: 'assets/voces/prima-casa.m4a', tr: 'Cuando estoy en Huetamo, se siente más como estar en casa, porque ahí están las raíces de mi familia. Aunque crecí en otro lugar, estar ahí me conecta con mi cultura.', es: 'When I’m in Huetamo, I would say it feels more like home, because that’s where my family has roots. Even though I grew up somewhere else, being there allows me to connect with my culture.', en: 'When I’m in Huetamo, I would say it feels more like home, because that’s where my family has roots. Even though I grew up somewhere else, being there allows me to connect with my culture.' }
     ],
-      quien: { es: 'Una prima', en: 'A cousin' },
+      quien: { es: 'María', en: 'María' },
       rol: { es: 'Segunda generación. Nació en EE. UU.', en: 'Second generation. Born in the US' },
       cita: { es: 'Para ellos es el lugar donde pasaron su niñez. Para mí, es un lugar donde me reconecto con las raíces de mi familia.',
               en: 'For them, it’s the place where they spent their childhood. For me, it’s a place where I get to reconnect with my family roots.' },
       cita2: { es: 'A veces sí me he sentido como de afuera, porque crecí en Estados Unidos.',
                en: 'Sometimes, yes, I have felt like an outsider, since I grew up in the United States.' },
       nota: { es: 'Habla en inglés.', en: '' } },
-    { id: 'novuelve', etiqueta: { es: 'El tío', en: 'The uncle' }, tipo: 'novuelve', foto: '', clips: [
+    { id: 'novuelve', etiqueta: { es: 'Germán', en: 'Germán' }, gen: { es: 'no ha vuelto', en: 'never back' }, tipo: 'novuelve', foto: '', clips: [
       { audio: 'assets/voces/tio-26.m4a', es: 'Hace 26 años que no he regresado a Huetamo.', en: 'It’s been 26 years since I’ve gone back to Huetamo.' },
       { audio: 'assets/voces/tio-ninez.m4a', es: 'Y nosotros como niños, me acuerdo, quemábamos cuetes, andábamos ahí en la calle jugando con los amigos, con los vecinos, fútbol, íbamos al río…', en: 'And as kids, I remember, we set off firecrackers, we were out in the street playing with friends, with the neighbors, soccer, we went to the river…' },
       { audio: 'assets/voces/tio-semaforo.m4a', es: 'Había solamente un semáforo, no había luces en las calles. Había muchas calles que eran de tierra, no eran pavimentadas.', en: 'There was only one traffic light, no streetlights. Many streets were dirt, not paved.' },
       { audio: 'assets/voces/tio-panteon.m4a', es: 'Pues ir a ver a mis padres, al panteón, porque ya no existen, ya no están vivos.', en: 'Well, go see my parents at the cemetery, because they’re gone, they’re no longer alive.' },
       { audio: 'assets/voces/tio-ayer.m4a', es: 'Como si apenas me hubiera venido ayer para acá. Hace 34 años ya.', en: 'As if I had only come over here yesterday. It’s been 34 years now.' }
     ],
-      quien: { es: 'Alguien que no ha podido volver', en: 'Someone who hasn’t been able to go back' },
+      quien: { es: 'Germán', en: 'Germán' },
       rol: { es: '26 años sin regresar a Huetamo. Su casa no se prende ni en diciembre', en: '26 years without going back. The house stays dark even in December' },
       cita: { es: 'Pues ir a ver a mis padres, al panteón, porque ya no existen, ya no están vivos.',
               en: 'Well, go see my parents at the cemetery, because they’re gone, they’re no longer alive.' },
@@ -119,12 +119,12 @@ window.CONTENT = {
 
   definiciones: {
     primera: {
-      es: { t: 'Primera generación', d: 'Nació en Huetamo y se fue. Regresa a un lugar que fue su casa. El pueblo cambió, y ella también.', voz: 'Ahí nací, ahí crecí, fui a la escuela.' },
-      en: { t: 'First generation', d: 'Born in Huetamo, then left. Returns to a place that was home. The town changed, and so did they.', voz: 'I was born there, I grew up there, I went to school there.' }
+      es: { t: 'Primera generación', d: 'Nació en Huetamo y se fue. Regresa a un lugar que fue su casa. El pueblo cambió, y ella también.', voz: 'Ahí nací, ahí crecí, fui a la escuela.', quien: 'Germán' },
+      en: { t: 'First generation', d: 'Born in Huetamo, then left. Returns to a place that was home. The town changed, and so did they.', voz: 'I was born there, I grew up there, I went to school there.', quien: 'Germán' }
     },
     segunda: {
-      es: { t: 'Segunda generación', d: 'Nació en Estados Unidos. Huetamo es la tierra de sus papás. La conoce de visita.', voz: 'Todavía estoy aprendiendo sobre Huetamo.' },
-      en: { t: 'Second generation', d: 'Born in the United States. Huetamo is their parents’ land. They know it as a visitor.', voz: 'I’m still learning about Huetamo.' }
+      es: { t: 'Segunda generación', d: 'Nació en Estados Unidos. Huetamo es la tierra de sus papás. La conoce de visita.', voz: 'Todavía estoy aprendiendo sobre Huetamo.', quien: 'María' },
+      en: { t: 'Second generation', d: 'Born in the United States. Huetamo is their parents’ land. They know it as a visitor.', voz: 'I’m still learning about Huetamo.', quien: 'María' }
     }
   },
 
@@ -160,10 +160,10 @@ window.CONTENT = {
       en: ['Travels away from where they live', 'Stays a short time', 'Plans to go back home somewhere else', 'Experiences Huetamo as extraordinary, not everyday']
     },
     personas: [
-      { id: 'tia', marcas: 'nnnn', es: ['La tía', 'Residente'], en: ['The aunt', 'Resident'] },
-      { id: 'madre', marcas: 'sssm', es: ['Mamá y papá', 'Primera generación'], en: ['Mom and dad', 'First generation'] },
-      { id: 'segunda', marcas: 'ssss', es: ['La prima', 'Segunda generación'], en: ['The cousin', 'Second generation'] },
-      { id: 'novuelve', marcas: 'xxxx', es: ['El tío', 'No puede viajar'], en: ['The uncle', 'Can’t travel'] }
+      { id: 'tia', marcas: 'nnnn', es: ['Doraly', 'Residente'], en: ['Doraly', 'Resident'] },
+      { id: 'madre', marcas: 'sssm', es: ['Maricela y Margarito', 'Primera generación'], en: ['Maricela and Margarito', 'First generation'] },
+      { id: 'segunda', marcas: 'ssss', es: ['María', 'Segunda generación'], en: ['María', 'Second generation'] },
+      { id: 'novuelve', marcas: 'xxxx', es: ['Germán', 'No ha vuelto'], en: ['Germán', 'Never back'] }
     ],
     lectura: {
       es: 'Según Urry y Larsen, un turista viaja fuera de donde vive, por poco tiempo, y piensa regresar a casa. Con esa definición, quien regresa a Huetamo cada diciembre también es turista.',
@@ -209,7 +209,7 @@ window.CONTENT = {
   citaEconomia: {
     es: 'Y se yena el mercado las tiendas los restaurantes y el tianguis [...] y suben muchos los presios y asi quedan yamo bajan al precio normal',
     en: 'And the market, the shops, the restaurants and the tianguis fill up [...] and prices go way up and stay that way until they drop back to normal.',
-    quien: { es: 'Una tía que vive en Huetamo', en: 'An aunt who lives in Huetamo' }
+    quien: { es: 'Doraly, residente de Huetamo', en: 'Doraly, Huetamo resident' }
   },
 
   quiero: {
@@ -256,6 +256,6 @@ window.CONTENT = {
     'Urry, John, y Jonas Larsen. “Theories.” The Tourist Gaze 3.0, SAGE, 2011, pp. 1-23.',
     'Villegas Santibáñez, Hugo. Políticas agrícolas, cambios productivos y migración internacional en Tierra Caliente, Michoacán. 2007. El Colegio de la Frontera Norte, tesis de doctorado.',
     'Wiest, Raymond E. “Wage-Labor Migration and the Household in a Mexican Town.” Journal of Anthropological Research, vol. 29, núm. 3, 1973, pp. 180-209.',
-    'Entrevistas (noviembre y diciembre de 2026): una madre y un padre que regresan cada diciembre (video); una tía que vive en Huetamo todo el año (respuestas escritas, citadas tal como las escribió); una prima de segunda generación (audio); una persona que no ha podido volver en 26 años (audio).'
+    'Entrevistas (noviembre y diciembre de 2026): Maricela y Margarito, primera generación, regresan cada diciembre (video); Doraly, residente de Huetamo (respuestas escritas, citadas tal como las escribió); María, segunda generación (audio); Germán, 26 años sin poder volver (audio).'
   ]
 };

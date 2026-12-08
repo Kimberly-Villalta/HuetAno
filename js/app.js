@@ -20,6 +20,7 @@
   allClips['madre-uchepos'] = { audio: 'assets/voces/madre-uchepos.m4a',
     es: 'Los ricos uchepos, que nosotros los conocemos por uchepos, y aquí en Estados Unidos se les dicen tamales de elote.',
     en: 'The delicious uchepos, which we know as uchepos, and here in the United States they call them corn tamales.' };
+  const whoLabel = (s) => `${s.etiqueta[lang]} · ${s.gen[lang]}`;
   const ownerOf = (c) => C.historias.find((s) => (s.clips || []).some((x) => x.audio === c.audio));
 
   /* ---------- drawings ---------- */
@@ -104,9 +105,9 @@
       const s = story(f.id), on = f.lit(month);
       const state = f.id === 'novuelve' ? T('casa oscura', 'dark house') : f.id === 'rentada' ? T('rentada', 'rented') : on ? T('con luz', 'lit') : T('sin luz', 'dark');
       return `<button type="button" class="fhouse${on ? ' on' : ''}${f.id === 'rentada' ? ' rent' : ''}${f.id === 'novuelve' ? ' never' : ''}" data-id="${f.id}" style="left:${f.x}%" ${dec ? '' : 'disabled'}
-        aria-label="${esc(s.etiqueta[lang])}, ${state}${dec ? '' : '. ' + T('Se abre en diciembre', 'Opens in December')}">
+        aria-label="${esc(s.etiqueta[lang])} (${esc(s.gen[lang])}), ${state}${dec ? '' : '. ' + T('Se abre en diciembre', 'Opens in December')}">
         <span class="roof"></span><span class="body"><span class="win"></span><span class="win w2"></span><span class="door"></span></span>
-        <span class="chip">${esc(s.etiqueta[lang])}</span></button>`;
+        <span class="chip">${esc(s.etiqueta[lang])}<small>${esc(s.gen[lang])}</small></span></button>`;
     }).join('');
     $('#dechint').textContent = dec ? T('Toca una casa', 'Tap a house') : T('En diciembre se abren las casas', 'In December the houses open');
   }
@@ -130,7 +131,7 @@
     const key = ch.clip + lang;
     if ($('#chclip').dataset.key !== key) {
       const clip = allClips[ch.clip], owner = ownerOf(clip);
-      $('#chclip').innerHTML = `<ul class="clips one">${clipHTML(clip, owner ? owner.etiqueta[lang] : '')}</ul>`;
+      $('#chclip').innerHTML = `<ul class="clips one">${clipHTML(clip, owner ? whoLabel(owner) : '')}</ul>`;
       $('#chclip').dataset.key = key;
     }
     $('#mes').value = month;
@@ -203,7 +204,7 @@
     const mode = MODE[id];
     $('#storyimg').innerHTML = houseSVG(mode) + `<span class="state s-${mode}">${esc(STATE[mode][lang === 'es' ? 0 : 1])}</span>`;
     $('#storyrole').textContent = s.rol[lang];
-    $('#storywho').textContent = s.quien[lang];
+    $('#storywho').textContent = s.id === 'rentada' ? s.quien[lang] : `${s.quien[lang]} (${s.gen[lang]})`;
     const hasClips = s.clips && s.clips.length;
     const q = $('#storyquote');
     q.hidden = !!hasClips; q.textContent = `“${s.cita[lang]}”`; q.classList.remove('pend');
@@ -226,7 +227,7 @@
       const body = s.clips && s.clips.length ? clipsHTML(s)
         : `<p class="written">“${esc(s.cita[lang])}”</p>${s.cita2 ? `<p class="written">“${esc(s.cita2[lang])}”</p>` : ''}<p class="note light">${T('Respuestas escritas, tal como las escribió.', 'Written answers, quoted as written.')}</p>`;
       return `<article class="person t-${s.tipo}"><span class="ptag">${esc(TAGS[s.tipo][lang === 'es' ? 0 : 1])}</span>
-        <h3>${esc(s.quien[lang])}</h3><p class="prol">${esc(s.rol[lang])}</p>${body}${s.nota && s.nota[lang] ? `<p class="note light">${esc(s.nota[lang])}</p>` : ''}</article>`;
+        <h3>${esc(s.quien[lang])}${s.id === 'rentada' ? '' : ` <small class="gen">${esc(s.gen[lang])}</small>`}</h3><p class="prol">${esc(s.rol[lang])}</p>${body}${s.nota && s.nota[lang] ? `<p class="note light">${esc(s.nota[lang])}</p>` : ''}</article>`;
     }).join('');
     $('#vprev').setAttribute('aria-label', T('Anterior', 'Previous'));
     $('#vnext').setAttribute('aria-label', T('Siguiente', 'Next'));
@@ -242,9 +243,9 @@
       let ev = '';
       if (t.clip) {
         const c = allClips[t.clip], owner = ownerOf(c);
-        ev = `<ul class="clips one">${clipHTML(c, owner ? owner.etiqueta[lang] : T('La mamá', 'The mom'))}</ul>`;
+        ev = `<ul class="clips one">${clipHTML(c, whoLabel(owner || story('madre')))}</ul>`;
       } else if (t.cita === 'economia') {
-        ev = `<blockquote class="tq">“${esc(C.citaEconomia[lang])}”<span>— ${esc(T('La tía', 'The aunt'))}</span></blockquote>`;
+        ev = `<blockquote class="tq">“${esc(C.citaEconomia[lang])}”<span>— ${esc(whoLabel(story('tia')))}</span></blockquote>`;
       }
       return `<article class="tcard"><span class="tnum" aria-hidden="true">${k + 1}</span><p class="tauthor">${esc(t.autor)}</p><h3>${esc(title)}</h3><p class="tidea">${esc(idea)}</p>
         <p class="tin">${T('En Huetamo', 'In Huetamo')}</p>${ev}</article>`;
@@ -260,17 +261,17 @@
       const mk = MARK[p.marcas[i]];
       return `<td data-l="${esc(p[lang][0])}"><span class="mk mk-${mk[3]}" aria-hidden="true">${mk[0]}</span><span class="mkt">${esc(lang === 'es' ? mk[1] : mk[2])}</span></td>`;
     }).join('')}</tr>`).join('');
-    const V = { tia: T('No. Es quien recibe.', 'No. She’s the host.'), madre: T('Sí, en su propia tierra.', 'Yes, in their own land.'), segunda: T('Sí, con raíces.', 'Yes, with roots.'), novuelve: T('No puede serlo.', 'Can’t be one.') };
+    const V = { tia: T('No. Ella recibe.', 'No. She’s the host.'), madre: T('Sí, en su propia tierra.', 'Yes, in their own land.'), segunda: T('Sí, con raíces.', 'Yes, with roots.'), novuelve: T('No puede serlo.', 'Can’t be one.') };
     const verdict = `<tr class="verdict"><th scope="row">${T('¿Es turista?', 'A tourist?')}</th>${M.personas.map((p) => `<td data-l="${esc(p[lang][0])}"><strong>${esc(V[p.id])}</strong></td>`).join('')}</tr>`;
     $('#matrix').innerHTML = `<p class="mread">${esc(M.lectura[lang])}</p><div class="mscroll"><table class="mtable stack"><thead>${head}</thead><tbody>${rowsH}${verdict}</tbody></table></div>
-      <p class="mnote">${T('El cuarto criterio también es de Urry y Larsen: el turismo separa lo cotidiano de lo extraordinario. Para mamá y papá, Huetamo fue su vida diaria. Para la prima, siempre fue una visita.', 'The fourth criterion is also from Urry and Larsen: tourism separates the everyday from the extraordinary. For mom and dad, Huetamo was daily life. For the cousin, it was always a visit.')}</p>`;
+      <p class="mnote">${T('El cuarto criterio también es de Urry y Larsen: el turismo separa lo cotidiano de lo extraordinario. Para Maricela y Margarito, Huetamo fue su vida diaria. Para María, siempre fue una visita.', 'The fourth criterion is also from Urry and Larsen: tourism separates the everyday from the extraordinary. For Maricela and Margarito, Huetamo was daily life. For María, it was always a visit.')}</p>`;
   }
 
   /* ---------- definitions + quiz ---------- */
   function renderDefs() {
     $('#defs').innerHTML = ['primera', 'segunda'].map((k) => {
       const d = C.definiciones[k][lang];
-      return `<article class="def"><h3>${esc(d.t)}</h3><p>${esc(d.d)}</p>${d.voz ? `<p class="voz">“${esc(d.voz)}”</p>` : ''}</article>`;
+      return `<article class="def"><h3>${esc(d.t)}</h3><p>${esc(d.d)}</p>${d.voz ? `<p class="voz">“${esc(d.voz)}”${d.quien ? ` <span class="vq">— ${esc(d.quien)}</span>` : ''}</p>` : ''}</article>`;
     }).join('');
   }
   function renderQuiz() {
