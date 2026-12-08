@@ -160,7 +160,7 @@
     const hidePhoto = s.tipo === 'novuelve';
     $('#storyimg').innerHTML = hidePhoto
       ? `<svg viewBox="0 0 800 600" role="img" aria-label="${lang === 'es' ? 'Una casa oscura' : 'A dark house'}"><rect width="800" height="600" fill="#15121c"/><rect x="250" y="230" width="300" height="220" fill="#241d33"/><polygon points="230,230 400,120 570,230" fill="#2f2540"/><rect x="300" y="290" width="70" height="60" fill="#0d0b14" stroke="#6d6478" stroke-dasharray="6 6" stroke-width="3"/></svg>`
-      : photoOr(s.foto, houseSVG(s.tipo !== 'rentada') + `<span class="pending">${lang === 'es' ? 'Foto pendiente' : 'Photo coming soon'}</span>`);
+      : photoOr(s.foto, houseSVG(s.tipo !== 'rentada'));
     $('#storyrole').textContent = s.rol[lang];
     $('#storywho').textContent = s.quien[lang];
     const q = $('#storyquote');
@@ -169,12 +169,54 @@
     const q2 = $('#storyquote2');
     q2.hidden = !s.cita2; q2.textContent = s.cita2 ? `“${s.cita2[lang]}”` : '';
     const nota = s.nota && s.nota[lang];
-    $('#storyaudio').innerHTML = (s.audio
-      ? `<audio controls preload="none" src="${esc(s.audio)}" aria-label="${lang === 'es' ? 'Escuchar' : 'Listen'}"></audio>`
-      : '') + (nota ? `<p class="note">${esc(nota)}</p>` : '');
+    $('#storyaudio').innerHTML = clipsHTML(s) + (nota ? `<p class="note">${esc(nota)}</p>` : '');
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
   }
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+  /* ---------- voices: one shared player ---------- */
+  const player = new Audio();
+  let playingBtn = null;
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
+  function clipsHTML(s) {
+    if (!s.clips || !s.clips.length) return '';
+    return `<ul class="clips">${s.clips.map((c) => `<li class="clip">
+      <button type="button" class="play" data-src="${esc(c.audio)}" aria-label="${lang === 'es' ? 'Escuchar' : 'Listen'}: ${esc(c[lang].slice(0, 40))}">${ICON_PLAY}</button>
+      <div class="cliptext"><p>“${esc(c[lang])}”</p>${c.tr && lang === 'es' ? `<p class="tr">${esc(c.tr)}</p>` : ''}<span class="prog"><i></i></span></div></li>`).join('')}</ul>`;
+  }
+  function resetBtn(b) { if (!b) return; b.innerHTML = ICON_PLAY; b.closest('.clip').classList.remove('playing'); b.closest('.clip').querySelector('.prog i').style.width = '0'; }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.play'); if (!b) return;
+    if (playingBtn === b && !player.paused) { player.pause(); resetBtn(b); playingBtn = null; return; }
+    resetBtn(playingBtn); playingBtn = b;
+    player.src = b.dataset.src;
+    player.play().then(() => { b.innerHTML = ICON_PAUSE; b.closest('.clip').classList.add('playing'); }).catch(() => { resetBtn(b); playingBtn = null; });
+  });
+  player.addEventListener('timeupdate', () => {
+    if (!playingBtn || !player.duration) return;
+    playingBtn.closest('.clip').querySelector('.prog i').style.width = (player.currentTime / player.duration * 100) + '%';
+  });
+  player.addEventListener('ended', () => { resetBtn(playingBtn); playingBtn = null; });
+  dlg.addEventListener('close', () => { if (playingBtn && dlg.contains(playingBtn)) { player.pause(); resetBtn(playingBtn); playingBtn = null; } });
+
+  const TAGS = { vive: ['Vive en Huetamo', 'Lives in Huetamo'], regresa: ['Regresa cada diciembre', 'Returns every December'],
+    segunda: ['Segunda generación', 'Second generation'], novuelve: ['No ha podido volver', 'Can’t go back'], rentada: ['Casa rentada', 'Rented house'] };
+  const ORDER = ['madre', 'padre', 'segunda', 'novuelve', 'tia', 'rentada'];
+  function renderPeople() {
+    $('#people').innerHTML = ORDER.map((id) => {
+      const s = C.historias.find((x) => x.id === id); if (!s) return '';
+      const body = s.clips && s.clips.length ? clipsHTML(s)
+        : `<p class="written">“${esc(s.cita[lang])}”</p>${s.cita2 ? `<p class="written">“${esc(s.cita2[lang])}”</p>` : ''}<p class="note light">${lang === 'es' ? 'Respuestas escritas, tal como las escribió.' : 'Written answers, quoted as written.'}</p>`;
+      return `<article class="person t-${s.tipo}"><span class="ptag">${esc(TAGS[s.tipo][lang === 'es' ? 0 : 1])}</span>
+        <h3>${esc(s.quien[lang])}</h3><p class="prol">${esc(s.rol[lang])}</p>${body}${s.nota && s.nota[lang] ? `<p class="note light">${esc(s.nota[lang])}</p>` : ''}</article>`;
+    }).join('');
+    $('#vprev').setAttribute('aria-label', lang === 'es' ? 'Anterior' : 'Previous');
+    $('#vnext').setAttribute('aria-label', lang === 'es' ? 'Siguiente' : 'Next');
+  }
+  const stepPeople = (d) => { const el = $('#people'), card = el.firstElementChild; if (card) el.scrollBy({ left: d * (card.offsetWidth + 14), behavior: reduce ? 'auto' : 'smooth' }); };
+  $('#vprev').addEventListener('click', () => stepPeople(-1));
+  $('#vnext').addEventListener('click', () => stepPeople(1));
 
   /* ---------- before / after ---------- */
   function compare(el, a, b) {
@@ -186,8 +228,7 @@
     inp.addEventListener('input', set); set();
   }
   function renderCompares() {
-    const pend = `<span class="pending">${lang === 'es' ? 'Dibujo provisional. Faltan las fotos.' : 'Placeholder drawing. Photos to come.'}</span>`;
-    compare($('#mismaCompare'), photoOr(C.mismaCasa.antes, houseSVG(false)), photoOr(C.mismaCasa.despues, houseSVG(true)) + (C.mismaCasa.despues ? '' : pend));
+    compare($('#mismaCompare'), photoOr(C.mismaCasa.antes, houseSVG(false)), photoOr(C.mismaCasa.despues, houseSVG(true)));
     compare($('#serCompare'), streetSVG('ser'), streetSVG('visitar'));
   }
 
@@ -252,6 +293,6 @@
   function renderEcon() { const e = C.citaEconomia; $('#econquote').textContent = `“${e[lang]}”`; $('#econwho').textContent = '— ' + e.quien[lang]; }
   function renderSources() { $('#fuenteslist').innerHTML = C.fuentes.map((f) => `<li>${esc(f)}</li>`).join(''); }
 
-  function renderAll() { renderMonth(); renderCompares(); renderDefs(); renderQuiz(); renderPlanner(); renderEcon(); renderSources(); }
+  function renderAll() { renderMonth(); renderCompares(); renderDefs(); renderQuiz(); renderPlanner(); renderEcon(); renderSources(); renderPeople(); }
   applyLang();
 }
