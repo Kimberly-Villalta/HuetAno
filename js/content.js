@@ -12,8 +12,16 @@ window.CONTENT = {
     en: ['January','February','March','April','May','June','July','August','September','October','November','December']
   },
 
-  // Cuántas casas (de 30) tienen luz cada mes. Las 3 casas de quienes no pueden volver nunca se prenden.
-  casasConLuz: [9, 8, 8, 8, 8, 12, 18, 14, 8, 8, 12, 27],
+  // Cuántas casas (de 27) tienen luz cada mes. 3 casas nunca se prenden: sus dueños no pueden volver.
+  casasConLuz: [7, 6, 6, 6, 6, 9, 14, 11, 6, 6, 9, 24],
+
+  // Los meses en 4 capítulos. Cada capítulo tiene una voz de las entrevistas.
+  capitulos: [
+    { meses: [0, 1, 2, 3, 4], es: 'Las casas solas', en: 'The empty houses', clip: 'madre-sola' },
+    { meses: [5, 6, 7], es: 'Verano', en: 'Summer', clip: 'prima-casa' },
+    { meses: [8, 9, 10], es: 'El pueblo se prepara', en: 'The town gets ready', clip: 'madre-calles' },
+    { meses: [11], es: 'Diciembre', en: 'December', clip: 'madre-feria' }
+  ],
 
   // Una frase corta por mes. Cámbienlas con detalles reales de la Parte 1.
   frases: {
@@ -29,7 +37,7 @@ window.CONTENT = {
       'Fiestas patrias, con pocas casas abiertas.',
       'En el norte ya se compran los boletos.',
       'Se pintan fachadas. El pueblo se prepara.',
-      'Llegan todos. Pero algunas casas siguen oscuras.'
+      'Llegan todos. Toca una casa para ver quién vive ahí.'
     ],
     en: [
       'The party is over. The trucks head back north.',
@@ -43,7 +51,7 @@ window.CONTENT = {
       'Independence Day, with few houses open.',
       'Up north, people are buying tickets.',
       'Façades get painted. The town gets ready.',
-      'Everyone arrives. But some houses stay dark.'
+      'Everyone arrives. Tap a house to see who lives there.'
     ]
   },
 
@@ -54,19 +62,19 @@ window.CONTENT = {
     pendiente: true = todavía falta la entrevista.
   */
   historias: [
-    { id: 'tia', tipo: 'vive', foto: '', audio: '',
+    { id: 'tia', etiqueta: { es: 'La tía', en: 'The aunt' }, tipo: 'vive', foto: '', audio: '',
       quien: { es: 'Una tía que se queda', en: 'An aunt who stays' },
       rol: { es: 'Vive en Huetamo todo el año', en: 'Lives in Huetamo year-round' },
       cita: { es: 'Los cambios que hay en huetamo es que se oye la alegria la fiesta en cada casa donde yegan sus familiares de los Estados Unidos.',
               en: 'The change in Huetamo is that you hear the joy, the party, in every house where family arrives from the United States.' },
       cita2: { es: 'Y si la Expo feria se hizo para los paisanos que vienen en diciembre tengan esque distraerse.',
                en: 'And yes, the Expo Feria was made so the paisanos who come in December have something to do.' } },
-    { id: 'rentada', tipo: 'rentada', foto: '', audio: '',
+    { id: 'rentada', etiqueta: { es: 'Casa rentada', en: 'Rented house' }, tipo: 'rentada', foto: '', audio: '',
       quien: { es: 'Una casa rentada', en: 'A rented house' },
       rol: { es: 'Lo cuenta la tía que se queda', en: 'As told by the aunt who stays' },
       cita: { es: 'casas solitas no hay muchas xque las rentan las personas que se ban para Estados Unidos Para que no seles destruyan sus casitas para que cuando diosito les de licencia de regresar encuentren sus casitas casi ta bien',
               en: 'There aren’t many empty houses, because the people who leave for the United States rent them out so their little houses don’t fall apart, so that when God gives them leave to return, they find their houses almost fine.' } },
-    { id: 'madre', tipo: 'regresa', foto: '', clips: [
+    { id: 'madre', etiqueta: { es: 'La mamá', en: 'The mom' }, tipo: 'regresa', foto: '', clips: [
       { audio: 'assets/voces/madre-sola.m4a', es: 'Llegamos, me incluyo, porque mi casa siempre está sola, y ya cuando llegamos pues es más bonito porque llegan muchas familias y las casas están más llenas.', en: 'We come, I include myself, because my house is always empty, and when we arrive it’s nicer because many families come and the houses are fuller.' },
       { audio: 'assets/voces/madre-feria.m4a', es: 'En diciembre se pone muy bonito por la feria, los bailes, los grupos que llegan a tocar.', en: 'In December it gets really beautiful with the feria, the dances, the bands that come to play.' },
       { audio: 'assets/voces/madre-calles.m4a', es: 'Arreglan las calles, adornan las calles y todo se ve muy bonito.', en: 'They fix the streets, they decorate the streets, and everything looks beautiful.' }
@@ -75,14 +83,14 @@ window.CONTENT = {
       rol: { es: 'Primera generación. Regresa cada diciembre', en: 'First generation. Returns every December' },
       cita: { es: 'Llegan todos los familiares de acá de Estados Unidos. Llegamos, me incluyo, porque mi casa siempre está sola.',
               en: 'All the relatives come from here in the United States. We come, I include myself, because my house is always empty.' } },
-    { id: 'padre', tipo: 'regresa', foto: '', clips: [
+    { id: 'padre', etiqueta: { es: 'El papá', en: 'The dad' }, tipo: 'regresa', foto: '', clips: [
       { audio: 'assets/voces/padre-vacaciones.m4a', es: 'Siento que estoy de vacaciones porque ya nos acostumbramos a vivir en Estados Unidos.', en: 'I feel like I’m on vacation, because we’ve gotten used to living in the United States.' },
       { audio: 'assets/voces/padre-expo.m4a', es: 'Como la Expo Feria Huetamo que se hace cada año en nuestro pueblo, y las fiestas, como eventos de grupos musicales famosos.', en: 'Like the Expo Feria Huetamo held every year in our town, and the parties, like shows by famous bands.' }
     ],
       quien: { es: 'Un padre que regresa', en: 'A father who returns' },
       rol: { es: 'Primera generación. Regresa cada diciembre', en: 'First generation. Returns every December' },
       cita: { es: 'Ya nos acostumbramos a vivir en Estados Unidos.', en: 'We’ve gotten used to living in the United States.' } },
-    { id: 'segunda', tipo: 'segunda', foto: '', clips: [
+    { id: 'segunda', etiqueta: { es: 'La prima', en: 'The cousin' }, tipo: 'segunda', foto: '', clips: [
       { audio: 'assets/voces/prima-ellos.m4a', tr: 'Para ellos es el lugar donde pasaron su niñez. Para mí, es un lugar donde me reconecto con las raíces de mi familia y entiendo más de dónde vengo.', es: 'For them, it’s the place where they spent their childhood. For me, it’s a place where I get to reconnect with my family roots and understand more about my background.', en: 'For them, it’s the place where they spent their childhood. For me, it’s a place where I get to reconnect with my family roots and understand more about my background.' },
       { audio: 'assets/voces/prima-afuera.m4a', tr: 'Me he sentido como de afuera porque crecí en Estados Unidos. Hay cosas que no conozco tanto como la gente que ha vivido en Huetamo toda su vida.', es: 'I have felt personally being an outsider since I grew up in the United States. There are certain things that I’m not as familiar with compared to people who have lived in Huetamo their whole entire lives.', en: 'I have felt personally being an outsider since I grew up in the United States. There are certain things that I’m not as familiar with compared to people who have lived in Huetamo their whole entire lives.' },
       { audio: 'assets/voces/prima-casa.m4a', tr: 'Cuando estoy en Huetamo, se siente más como estar en casa, porque ahí están las raíces de mi familia. Aunque crecí en otro lugar, estar ahí me conecta con mi cultura.', es: 'When I’m in Huetamo, I would say it feels more like home, because that’s where my family has roots. Even though I grew up somewhere else, being there allows me to connect with my culture.', en: 'When I’m in Huetamo, I would say it feels more like home, because that’s where my family has roots. Even though I grew up somewhere else, being there allows me to connect with my culture.' }
@@ -94,7 +102,7 @@ window.CONTENT = {
       cita2: { es: 'A veces sí me he sentido como de afuera, porque crecí en Estados Unidos.',
                en: 'Sometimes, yes, I have felt like an outsider, since I grew up in the United States.' },
       nota: { es: 'Habla en inglés.', en: '' } },
-    { id: 'novuelve', tipo: 'novuelve', foto: '', clips: [
+    { id: 'novuelve', etiqueta: { es: 'El tío', en: 'The uncle' }, tipo: 'novuelve', foto: '', clips: [
       { audio: 'assets/voces/tio-26.m4a', es: 'Hace 26 años que no he regresado a Huetamo.', en: 'It’s been 26 years since I’ve gone back to Huetamo.' },
       { audio: 'assets/voces/tio-ninez.m4a', es: 'Y nosotros como niños, me acuerdo, quemábamos cuetes, andábamos ahí en la calle jugando con los amigos, con los vecinos, fútbol, íbamos al río…', en: 'And as kids, I remember, we set off firecrackers, we were out in the street playing with friends, with the neighbors, soccer, we went to the river…' },
       { audio: 'assets/voces/tio-semaforo.m4a', es: 'Había solamente un semáforo, no había luces en las calles. Había muchas calles que eran de tierra, no eran pavimentadas.', en: 'There was only one traffic light, no streetlights. Many streets were dirt, not paved.' },
@@ -108,8 +116,6 @@ window.CONTENT = {
       cita2: { es: 'Como si apenas me hubiera venido ayer para acá.', en: 'As if I had only come over here yesterday.' } }
   ],
 
-  // La misma casa en noviembre y en diciembre. Pongan aquí las fotos de la tía.
-  mismaCasa: { antes: '', despues: '' },
 
   definiciones: {
     primera: {
@@ -119,6 +125,49 @@ window.CONTENT = {
     segunda: {
       es: { t: 'Segunda generación', d: 'Nació en Estados Unidos. Huetamo es la tierra de sus papás. La conoce de visita.', voz: 'Todavía estoy aprendiendo sobre Huetamo.' },
       en: { t: 'Second generation', d: 'Born in the United States. Huetamo is their parents’ land. They know it as a visitor.', voz: 'I’m still learning about Huetamo.' }
+    }
+  },
+
+  // ¿ES TURISMO? Cada lectura de la clase, con una voz de Huetamo.
+  teoria: [
+    { autor: 'Urry y Larsen (2011)', clip: 'madre-calles',
+      es: ['La mirada turística', 'El lugar se arregla para ser visto por quienes vienen de fuera.'],
+      en: ['The tourist gaze', 'A place gets dressed up to be looked at by people from outside.'] },
+    { autor: 'Graburn (2012)', clip: 'padre-vacaciones',
+      es: ['El viaje como tiempo especial', 'Viajar es una pausa fuera de la rutina de todos los días.'],
+      en: ['Travel as special time', 'A trip is a pause outside everyday routine.'] },
+    { autor: 'Culler (1988)', clip: 'madre-uchepos',
+      es: ['Las cosas como signos', 'El turista lee la comida, los objetos y los lugares como signos de una cultura. Hasta los uchepos se traducen.'],
+      en: ['Things as signs', 'Tourists read food, objects and places as signs of a culture. Even uchepos get translated.'] },
+    { autor: 'Hirai (2014)', clip: 'tio-ayer',
+      es: ['La nostalgia', 'El migrante guarda en la memoria un pueblo que ya cambió.'],
+      en: ['Nostalgia', 'Migrants keep in memory a town that has already changed.'] },
+    { autor: 'Huang, Ramshaw y Norman (2016)', clip: 'prima-ellos',
+      es: ['¿Regreso a casa o turismo?', 'Para la segunda generación, la tierra de sus papás es más un destino que un hogar.'],
+      en: ['Homecoming or tourism?', 'For the second generation, their parents’ land is more a destination than a home.'] },
+    { autor: 'Mazorra-Rodríguez, Nofre y García Ruiz (2026)', cita: 'economia',
+      es: ['Turistificación', 'En Madrid el turismo saca a los vecinos. En Huetamo los turistas son los que se fueron, y los precios suben cuando llegan.'],
+      en: ['Touristification', 'In Madrid, tourism pushes residents out. In Huetamo, the tourists are the ones who left, and prices rise when they arrive.'] },
+    { autor: 'Etapa 1 · Wiest (1973)', clip: 'tio-26',
+      es: ['¿Quién puede viajar?', 'Regresar depende de los documentos migratorios. No todos pueden ser turistas.'],
+      en: ['Who gets to travel?', 'Going back depends on immigration papers. Not everyone gets to be a tourist.'] }
+  ],
+
+  // ¿ES TURISTA? La definición de Urry y Larsen aplicada a cada voz. s = sí, n = no, m = más o menos, x = no puede viajar
+  matriz: {
+    criterios: {
+      es: ['Viaja fuera de donde vive', 'Se queda poco tiempo', 'Piensa regresar a su casa en otro lugar', 'Vive Huetamo como algo extraordinario, no de todos los días'],
+      en: ['Travels away from where they live', 'Stays a short time', 'Plans to go back home somewhere else', 'Experiences Huetamo as extraordinary, not everyday']
+    },
+    personas: [
+      { id: 'tia', marcas: 'nnnn', es: ['La tía', 'Residente'], en: ['The aunt', 'Resident'] },
+      { id: 'madre', marcas: 'sssm', es: ['Mamá y papá', 'Primera generación'], en: ['Mom and dad', 'First generation'] },
+      { id: 'segunda', marcas: 'ssss', es: ['La prima', 'Segunda generación'], en: ['The cousin', 'Second generation'] },
+      { id: 'novuelve', marcas: 'xxxx', es: ['El tío', 'No puede viajar'], en: ['The uncle', 'Can’t travel'] }
+    ],
+    lectura: {
+      es: 'Según Urry y Larsen, un turista viaja fuera de donde vive, por poco tiempo, y piensa regresar a casa. Con esa definición, quien regresa a Huetamo cada diciembre también es turista.',
+      en: 'For Urry and Larsen, a tourist travels away from home, for a short time, and plans to go back. By that definition, people who return to Huetamo every December are tourists too.'
     }
   },
 
@@ -188,13 +237,25 @@ window.CONTENT = {
   ],
 
   fuentes: [
-    'Culler, Jonathan. “The Semiotics of Tourism.” American Journal of Semiotics, 1981.',
-    'Graburn, Nelson. “Tourism: The Sacred Journey.” Hosts and Guests, ed. Valene Smith, 1989.',
-    'Hirai, Shinji. Economía política de la nostalgia. 2009.',
-    'Lopez, Sarah Lynn. The Remittance Landscape: Spaces of Migration in Rural Mexico and Urban USA. University of Chicago Press, 2015.',
-    'Mazorra, Álvaro, Jordi Nofre y Manuel Garcia-Ruiz. “The Interplay between Gentrification and Touristification as the Main Driver of the Suburbanization of Poverty in Contemporary Madrid.”',
-    'Urry, John, y Jonas Larsen. The Tourist Gaze 3.0. 2011.',
-    'Wiseman, Adam. Arquitectura Libre (fotografía).',
-    'Entrevistas (noviembre y diciembre de 2026): una madre y un padre que regresan cada diciembre; una tía que vive en Huetamo todo el año (respuestas escritas, citadas tal como las escribió); una prima de segunda generación; una persona que no ha podido volver en 26 años (anónima).'
+    '“Con 1,640 mdd, Michoacán, primer receptor de remesas en México.” El Independiente, 5 ago. 2018.',
+    'Culler, Jonathan. “The Semiotics of Tourism.” Framing the Sign: Criticism and Its Institutions, U of Oklahoma P, 1988, pp. 153-67.',
+    'El Huache Calentano [@elhuachecalentanooficial]. Publicación de Instagram, 4 mayo 2024.',
+    'Ettinger McEnulty, Catherine Rose, Salvador García Espinosa y Juan Alberto Bedolla Arroyo. “Vivienda, identidad y migración en Michoacán.” Uaricha, vol. 2, núm. 6, 2005, pp. 54-64.',
+    '“Expo Feria Huetamo 2025: ¿Qué artistas darán concierto HOY 27 de diciembre en Michoacán?” La Mejor, 27 dic. 2025.',
+    'Graburn, Nelson H. H. “Tourism: The Sacred Journey.” Hosts and Guests: The Anthropology of Tourism, editado por Valene L. Smith, U of Pennsylvania P, 2012.',
+    'Hernández, César. “¡Ora Coch@s! De Michoacán Pa’l World: El Huache Calentano Playeras & Recuerditos.” Changoonga, 23 ene. 2021.',
+    'Hirai, Shinji. “La nostalgia. Emociones y significados en la migración trasnacional.” Nueva Antropología, vol. 27, núm. 81, 2014, pp. 77-94.',
+    'Huang, Wei-Jue, Gregory Ramshaw y William C. Norman. “Homecoming or Tourism? Diaspora Tourism Experience of Second-Generation Immigrants.” Tourism Geographies, vol. 18, núm. 1, 2016, pp. 59-79.',
+    'Instituto Nacional de Estadística y Geografía (INEGI). Censo de Población y Vivienda 2020.',
+    '“Ir a ver a mis hijos a Estados Unidos me cambió la vida: Paloma Mensajera.” Altorre, 6 mar. 2020.',
+    'Mazorra-Rodríguez, Álvaro, Jordi Nofre y Manuel García Ruiz. “The Interplay between Gentrification and Touristification as the Main Driver of the Suburbanization of Poverty in Contemporary Madrid.” Cidades, Comunidades e Territórios, núm. 51, 2026.',
+    'Morales, Yolanda. “Remesas recibidas por mexicanos en el 2025 mostraron caída de 4.6%.” El Economista, 3 feb. 2026.',
+    'Rojas Rangel, Teresa. “La crisis del sector rural y el coste migratorio en México.” Iberóforum, vol. 4, núm. 8, 2009, pp. 40-81.',
+    'Secretaría de Economía. “Huetamo.” Data México. Consultado el 5 nov. 2026.',
+    'Solís Muñoz, Rafaela, y Alejo Maldonado Gallardo. “Un modelo educativo híbrido y sostenible para una región marginada: Huetamo, Michoacán.” Experiencias de investigación multidisciplinar, núm. 2, 2024, pp. 108-135.',
+    'Urry, John, y Jonas Larsen. “Theories.” The Tourist Gaze 3.0, SAGE, 2011, pp. 1-23.',
+    'Villegas Santibáñez, Hugo. Políticas agrícolas, cambios productivos y migración internacional en Tierra Caliente, Michoacán. 2007. El Colegio de la Frontera Norte, tesis de doctorado.',
+    'Wiest, Raymond E. “Wage-Labor Migration and the Household in a Mexican Town.” Journal of Anthropological Research, vol. 29, núm. 3, 1973, pp. 180-209.',
+    'Entrevistas (noviembre y diciembre de 2026): una madre y un padre que regresan cada diciembre (video); una tía que vive en Huetamo todo el año (respuestas escritas, citadas tal como las escribió); una prima de segunda generación (audio); una persona que no ha podido volver en 26 años (audio).'
   ]
 };

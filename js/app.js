@@ -7,14 +7,22 @@
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
+  const T = (es, en) => (lang === 'es' ? es : en);
 
   let lang = store.get('lang') === 'en' ? 'en' : 'es';
-  let month = 11;
+  let month = 0;
   let timer = null;
   const answers = {};
   let want = 0, like = 0;
+  const story = (id) => C.historias.find((x) => x.id === id);
+  const allClips = {};
+  C.historias.forEach((s) => (s.clips || []).forEach((c) => { allClips[c.audio.split('/').pop().replace('.m4a', '')] = c; }));
+  allClips['madre-uchepos'] = { audio: 'assets/voces/madre-uchepos.m4a',
+    es: 'Los ricos uchepos, que nosotros los conocemos por uchepos, y aquí en Estados Unidos se les dicen tamales de elote.',
+    en: 'The delicious uchepos, which we know as uchepos, and here in the United States they call them corn tamales.' };
+  const ownerOf = (c) => C.historias.find((s) => (s.clips || []).some((x) => x.audio === c.audio));
 
-  /* ---------- simple drawings used until real photos arrive ---------- */
+  /* ---------- drawings ---------- */
   const flagsRow = (y, n, w) => {
     const cols = ['#ff4fa3', '#1fb5a8', '#ffd166', '#9b6bff', '#4cc38a', '#ff8a3d'];
     let s = `<path d="M0 ${y} Q400 ${y + 40} 800 ${y}" stroke="#eee" stroke-width="2" fill="none"/>`;
@@ -24,41 +32,26 @@
     }
     return s;
   };
-  function houseSVG(dec) {
-    const wall = dec ? '#ff8fc4' : '#b9b1a6', trim = dec ? '#1fb5a8' : '#8a8279';
-    return `<svg viewBox="0 0 800 450" role="img" aria-label="${dec ? 'Casa en diciembre' : 'Casa en noviembre'}" preserveAspectRatio="xMidYMid slice">
-      <rect width="800" height="450" fill="${dec ? '#1d1830' : '#cfe6ef'}"/>
-      ${dec ? '' : '<circle cx="680" cy="80" r="40" fill="#fff2b0"/>'}
-      <rect y="360" width="800" height="90" fill="${dec ? '#3a2e48' : '#d8c7a8'}"/>
+  // mode: fiesta | luz | oscura | rentada
+  function houseSVG(mode) {
+    const night = mode !== 'luz' && mode !== 'rentada';
+    const wall = { fiesta: '#ff8fc4', luz: '#f2a65a', oscura: '#2f2540', rentada: '#7fc8a9' }[mode];
+    const win = mode === 'oscura' ? '#0d0b14' : '#ffd166';
+    const dash = mode === 'oscura' ? 'stroke="#6d6478" stroke-width="4" stroke-dasharray="10 8"' : '';
+    const label = { fiesta: T('Casa en diciembre', 'House in December'), luz: T('Casa con luz todo el año', 'House lit all year'), oscura: T('Casa oscura', 'Dark house'), rentada: T('Casa rentada', 'Rented house') }[mode];
+    return `<svg viewBox="0 0 800 450" role="img" aria-label="${label}" preserveAspectRatio="xMidYMid slice">
+      <rect width="800" height="450" fill="${night ? '#1d1830' : '#cfe6ef'}"/>
+      ${night ? '<circle cx="690" cy="80" r="34" fill="#f3ead2"/>' : '<circle cx="690" cy="80" r="40" fill="#fff2b0"/>'}
+      <rect y="360" width="800" height="90" fill="${night ? '#2f2540' : '#d8c7a8'}"/>
       <rect x="180" y="150" width="440" height="215" fill="${wall}"/>
-      <rect x="170" y="135" width="460" height="22" fill="${trim}"/>
-      <rect x="230" y="200" width="90" height="80" fill="${dec ? '#ffd166' : '#6f675e'}"/>
-      <rect x="480" y="200" width="90" height="80" fill="${dec ? '#ffd166' : '#6f675e'}"/>
-      ${dec ? '' : '<line x1="230" y1="240" x2="320" y2="240" stroke="#55504a" stroke-width="6"/><line x1="480" y1="240" x2="570" y2="240" stroke="#55504a" stroke-width="6"/>'}
-      <rect x="360" y="250" width="80" height="115" fill="${dec ? '#ffe29a' : '#5a534b'}"/>
-      ${dec ? flagsRow(70, 12, 34) + Array.from({ length: 16 }, (_, i) => `<circle cx="${190 + i * 28}" cy="150" r="5" fill="${['#ffd166', '#ff4fa3', '#1fb5a8'][i % 3]}"/>`).join('') +
-        '<rect x="600" y="315" width="170" height="48" rx="10" fill="#c0392b"/><rect x="630" y="290" width="80" height="32" rx="6" fill="#a0302a"/><circle cx="630" cy="366" r="16" fill="#111"/><circle cx="740" cy="366" r="16" fill="#111"/><rect x="742" y="330" width="22" height="12" fill="#fff"/><text x="753" y="340" font-size="9" text-anchor="middle" fill="#111" font-family="sans-serif">TX</text>'
-        : '<path d="M120 365 q10 -40 20 0 q5 -30 14 0" stroke="#8b7d5a" stroke-width="4" fill="none"/><rect x="260" y="330" width="60" height="6" fill="#9c917f"/>'}
+      <rect x="170" y="135" width="460" height="22" fill="${mode === 'oscura' ? '#3a2e48' : '#1fb5a8'}"/>
+      <rect x="230" y="200" width="90" height="80" fill="${win}" ${dash}/>
+      <rect x="480" y="200" width="90" height="80" fill="${win}" ${dash}/>
+      <rect x="360" y="250" width="80" height="115" fill="${mode === 'oscura' ? '#15121c' : mode === 'fiesta' ? '#ffe29a' : '#5a3a2a'}"/>
+      ${mode === 'fiesta' ? flagsRow(70, 12, 34) + Array.from({ length: 16 }, (_, i) => `<circle cx="${190 + i * 28}" cy="150" r="5" fill="${['#ffd166', '#ff4fa3', '#1fb5a8'][i % 3]}"/>`).join('') +
+        '<rect x="600" y="315" width="170" height="48" rx="10" fill="#c0392b"/><rect x="630" y="290" width="80" height="32" rx="6" fill="#a0302a"/><circle cx="630" cy="366" r="16" fill="#111"/><circle cx="740" cy="366" r="16" fill="#111"/>' : ''}
+      ${mode === 'rentada' ? '<rect x="470" y="300" width="130" height="44" rx="6" fill="#fff" stroke="#15121c" stroke-width="3"/><text x="535" y="330" font-size="22" font-weight="700" text-anchor="middle" font-family="sans-serif" fill="#15121c">SE RENTA</text>' : ''}
     </svg>`;
-  }
-  function streetSVG(mode) {
-    const visit = mode === 'visitar';
-    const walls = visit ? ['#7b5a8c', '#3f6f78', '#8c5a6e', '#5d6b8c'] : ['#f2a65a', '#7fc8a9', '#f4d35e', '#ee8f9b'];
-    let houses = '';
-    walls.forEach((c, i) => {
-      const x = 20 + i * 195;
-      houses += `<rect x="${x}" y="170" width="180" height="200" fill="${c}"/><rect x="${x + 25}" y="210" width="50" height="50" fill="${visit ? '#ffd166' : '#3d3a45'}"/><rect x="${x + 110}" y="270" width="45" height="100" fill="${visit ? '#2a2236' : '#5a3a2a'}"/>`;
-    });
-    const ser = `<circle cx="690" cy="70" r="38" fill="#fff2b0"/><rect x="40" y="130" width="150" height="34" fill="#fff"/><text x="115" y="154" font-size="20" font-weight="700" text-anchor="middle" font-family="sans-serif" fill="#15121c">ABIERTO</text>
-      <g><circle cx="300" cy="300" r="13" fill="#7a4a2a"/><rect x="288" y="314" width="24" height="44" rx="6" fill="#1fb5a8"/><line x1="312" y1="330" x2="345" y2="372" stroke="#7a5a2a" stroke-width="5"/><path d="M335 372 l20 0 l-6 -12z" fill="#c9a24a"/></g>
-      <g><circle cx="180" cy="300" r="13" fill="#a8703f"/><rect x="168" y="314" width="24" height="44" rx="6" fill="#ff4fa3"/></g>`;
-    const vis = flagsRow(40, 14, 30) + `<rect x="430" y="318" width="190" height="52" rx="10" fill="#e9e2d6"/><rect x="460" y="290" width="90" height="34" rx="6" fill="#cfc6b8"/><circle cx="465" cy="372" r="17" fill="#111"/><circle cx="590" cy="372" r="17" fill="#111"/><rect x="594" y="334" width="22" height="12" fill="#fff"/><text x="605" y="344" font-size="9" text-anchor="middle" fill="#111" font-family="sans-serif">TX</text>
-      <g><circle cx="700" cy="292" r="13" fill="#c68b59"/><rect x="688" y="306" width="24" height="46" rx="6" fill="#9b6bff"/><rect x="710" y="270" width="16" height="26" rx="3" fill="#15121c"/><circle cx="718" cy="268" r="14" fill="#fff" opacity=".7"/></g>`;
-    return `<svg viewBox="0 0 800 450" role="img" aria-label="${visit ? 'La calle en diciembre, vista por quien visita' : 'La calle de todos los días, vista por quien vive ahí'}" preserveAspectRatio="xMidYMid slice">
-      <rect width="800" height="450" fill="${visit ? '#1d1830' : '#bfe3f0'}"/><rect y="370" width="800" height="80" fill="${visit ? '#2f2540' : '#d8c7a8'}"/>${houses}${visit ? vis : ser}</svg>`;
-  }
-  function photoOr(src, fallback) {
-    return src ? `<img class="photo" src="${esc(src)}" alt=""><span class="tint"></span>` : fallback;
   }
 
   /* ---------- language ---------- */
@@ -66,7 +59,7 @@
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-es]').forEach((el) => { el.textContent = el.dataset[lang]; });
     document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    $('#bigtext').setAttribute('aria-label', lang === 'es' ? 'Texto más grande' : 'Bigger text');
+    $('#bigtext').setAttribute('aria-label', T('Texto más grande', 'Bigger text'));
     renderAll();
   }
   document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; store.set('lang', lang); applyLang(); }));
@@ -76,65 +69,86 @@
   });
   if (store.get('big') === '1') { document.documentElement.classList.add('big'); $('#bigtext').setAttribute('aria-pressed', 'true'); }
 
-  /* ---------- houses ---------- */
-  const rows = [{ n: 11, b: 50, s: .72 }, { n: 10, b: 28, s: .86 }, { n: 9, b: 4, s: 1 }];
-  const never = new Set([4, 17, 25]);
-  const storyAt = { 9: 'tia', 6: 'rentada', 2: 'madre', 21: 'padre', 27: 'segunda', 17: 'novuelve' };
-  const fixedRank = { 9: 0, 6: 1, 2: 20, 21: 22, 27: 15 };
-  const free = [2,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,19,21,23,24,25,26].sort((a, b) => (a * 7 % 11) - (b * 7 % 11));
+  /* ---------- background houses (decoration only) ---------- */
+  const rows = [{ n: 11, b: 52, s: .62 }, { n: 10, b: 32, s: .76 }];
   const tones = ['#4a3d5c', '#3d4a63', '#5b4152', '#3f5552', '#4d4560'];
-  const houses = [];
+  const never = new Set([4, 15]);
+  const bg = [];
   {
-    let i = 0, f = 0, html = '';
+    let i = 0, html = '';
+    const order = [3, 11, 0, 17, 7, 14, 1, 19, 9, 5, 16, 12, 2, 18, 8, 13, 6, 10, 20];
     rows.forEach((r, ri) => {
       for (let k = 0; k < r.n; k++) {
-        const left = (100 / r.n) * k + [2, 4, 1][ri];
-        const rank = never.has(i) ? 99 : (i in fixedRank ? fixedRank[i] : free[f++]);
-        const sid = storyAt[i];
-        houses.push({ rank, never: never.has(i), sid });
-        const tag = sid ? 'button type="button"' : 'span aria-hidden="true"';
-        html += `<${tag} class="house${sid ? ' story' : ''}${sid === 'rentada' ? ' rent' : ''}${never.has(i) ? ' never' : ''}" data-i="${i}" style="left:${left.toFixed(1)}%;bottom:${r.b}%;--s:${r.s}">` +
-          `<span class="roof"></span><span class="body" style="background:${tones[i % 5]}"><span class="win"></span><span class="door"></span></span>${sid ? '<span class="mark"></span>' : ''}</${sid ? 'button' : 'span'}>`;
+        const left = (100 / r.n) * k + [2, 4][ri];
+        bg.push({ never: never.has(i), rank: never.has(i) ? 99 : order.indexOf(i) });
+        html += `<span class="house" aria-hidden="true" style="left:${left.toFixed(1)}%;bottom:${r.b}%;--s:${r.s}"><span class="roof"></span><span class="body" style="background:${tones[i % 5]}"><span class="win"></span><span class="door"></span></span></span>`;
         i++;
       }
     });
     $('#houses').innerHTML = html;
   }
-  const houseEls = [...document.querySelectorAll('.house')];
-  houseEls.forEach((el) => { if (el.tagName === 'BUTTON') el.addEventListener('click', () => openStory(houses[+el.dataset.i].sid)); });
+  const bgEls = [...document.querySelectorAll('#houses .house')];
 
-  /* ---------- the year slider ---------- */
-  $('#bars').innerHTML = C.casasConLuz.map((n) => `<i style="height:${Math.round(n / 30 * 72)}px"></i>`).join('');
+  /* ---------- the six front houses: the people ---------- */
+  const FRONT = [
+    { id: 'tia', x: 7, lit: () => true },
+    { id: 'madre', x: 21, lit: (m) => m === 11 },
+    { id: 'segunda', x: 35, lit: (m) => m === 11 || (m >= 5 && m <= 7) },
+    { id: 'padre', x: 65, lit: (m) => m === 11 },
+    { id: 'novuelve', x: 79, lit: () => false },
+    { id: 'rentada', x: 93, lit: () => true }
+  ];
+  function renderFront() {
+    const dec = month === 11;
+    $('#front').innerHTML = FRONT.map((f) => {
+      const s = story(f.id), on = f.lit(month);
+      const state = f.id === 'novuelve' ? T('casa oscura', 'dark house') : f.id === 'rentada' ? T('rentada', 'rented') : on ? T('con luz', 'lit') : T('sin luz', 'dark');
+      return `<button type="button" class="fhouse${on ? ' on' : ''}${f.id === 'rentada' ? ' rent' : ''}${f.id === 'novuelve' ? ' never' : ''}" data-id="${f.id}" style="left:${f.x}%" ${dec ? '' : 'disabled'}
+        aria-label="${esc(s.etiqueta[lang])}, ${state}${dec ? '' : '. ' + T('Se abre en diciembre', 'Opens in December')}">
+        <span class="roof"></span><span class="body"><span class="win"></span><span class="win w2"></span><span class="door"></span></span>
+        <span class="chip">${esc(s.etiqueta[lang])}</span></button>`;
+    }).join('');
+    $('#dechint').textContent = dec ? T('Toca una casa', 'Tap a house') : T('En diciembre se abren las casas', 'In December the houses open');
+  }
+  $('#front').addEventListener('click', (e) => { const b = e.target.closest('.fhouse'); if (b && !b.disabled) openStory(b.dataset.id); });
+
+  /* ---------- the year slider, in four chapters ---------- */
+  $('#bars').innerHTML = C.casasConLuz.map((n) => `<i style="height:${Math.round(n / 27 * 72)}px"></i>`).join('');
+  const chapterOf = (m) => C.capitulos.findIndex((c) => c.meses.includes(m));
   function renderMonth() {
     const lit = C.casasConLuz[month], name = C.meses[lang][month];
-    houses.forEach((h, i) => {
-      const on = !h.never && h.rank < lit, el = houseEls[i];
-      el.classList.toggle('on', on);
-      if (h.sid) {
-        const s = C.historias.find((x) => x.id === h.sid);
-        el.setAttribute('aria-label', s.quien[lang] + (on || h.never ? '' : (lang === 'es' ? ' (casa sin luz)' : ' (dark house)')));
-      }
-    });
+    const bgLit = Math.max(0, lit - FRONT.filter((f) => f.lit(month)).length);
+    bg.forEach((h, i) => bgEls[i].classList.toggle('on', !h.never && h.rank < bgLit));
+    renderFront();
     $('#scene').classList.toggle('dec', month === 11);
     $('#litcount').textContent = lit;
     $('#mesname').textContent = name;
+    const ci = chapterOf(month), ch = C.capitulos[ci];
+    $('#steps4').innerHTML = C.capitulos.map((c, k) => `<li class="${k === ci ? 'on' : k < ci ? 'done' : ''}">${k + 1}</li>`).join('');
+    $('#chtitle').textContent = `${T('Capítulo', 'Chapter')} ${ci + 1} · ${ch[lang]}`;
     $('#caption').innerHTML = `<strong>${esc(name)}.</strong> ${esc(C.frases[lang][month])}`;
+    const key = ch.clip + lang;
+    if ($('#chclip').dataset.key !== key) {
+      const clip = allClips[ch.clip], owner = ownerOf(clip);
+      $('#chclip').innerHTML = `<ul class="clips one">${clipHTML(clip, owner ? owner.etiqueta[lang] : '')}</ul>`;
+      $('#chclip').dataset.key = key;
+    }
     $('#mes').value = month;
-    $('#mes').setAttribute('aria-valuetext', `${name}, ${lit} ${lang === 'es' ? 'de 30 casas con luz' : 'of 30 houses lit'}`);
+    $('#mes').setAttribute('aria-valuetext', `${name}, ${lit} ${T('de 27 casas con luz', 'of 27 houses lit')}`);
     [...$('#bars').children].forEach((b, k) => b.classList.toggle('on', k === month));
     $('#ticks').innerHTML = C.meses[lang].map((m, k) => `<span class="${k === month ? 'on' : ''}">${esc(m.slice(0, 3))}</span>`).join('');
-    $('#play').textContent = timer ? (lang === 'es' ? 'Pausa' : 'Pause') : (lang === 'es' ? 'Ver el año' : 'Play the year');
+    $('#play').textContent = timer ? T('Pausa', 'Pause') : T('Ver el año', 'Play the year');
   }
   function goTo(m) {
     const was = month; month = m; renderMonth();
     if (m === 11 && was !== 11) confetti();
   }
-  $('#mes').addEventListener('input', (e) => { stop(); goTo(+e.target.value); });
+  $('#mes').addEventListener('input', (e) => { const v = +e.target.value; clearInterval(timer); timer = null; goTo(v); });
   function stop() { clearInterval(timer); timer = null; renderMonth(); }
   $('#play').addEventListener('click', () => {
     if (timer) { stop(); return; }
     goTo(0);
-    timer = setInterval(() => { if (month >= 11) { stop(); return; } goTo(month + 1); }, 900);
+    timer = setInterval(() => { if (month >= 11) { stop(); return; } goTo(month + 1); }, 1100);
     renderMonth();
   });
 
@@ -152,40 +166,18 @@
     confetti.t = setTimeout(() => { box.innerHTML = ''; }, 6000);
   }
 
-  /* ---------- story cards ---------- */
-  const dlg = $('#story');
-  function openStory(id) {
-    const s = C.historias.find((x) => x.id === id);
-    if (!s) return;
-    const hidePhoto = s.tipo === 'novuelve';
-    $('#storyimg').innerHTML = hidePhoto
-      ? `<svg viewBox="0 0 800 600" role="img" aria-label="${lang === 'es' ? 'Una casa oscura' : 'A dark house'}"><rect width="800" height="600" fill="#15121c"/><rect x="250" y="230" width="300" height="220" fill="#241d33"/><polygon points="230,230 400,120 570,230" fill="#2f2540"/><rect x="300" y="290" width="70" height="60" fill="#0d0b14" stroke="#6d6478" stroke-dasharray="6 6" stroke-width="3"/></svg>`
-      : photoOr(s.foto, houseSVG(s.tipo !== 'rentada'));
-    $('#storyrole').textContent = s.rol[lang];
-    $('#storywho').textContent = s.quien[lang];
-    const q = $('#storyquote');
-    q.textContent = s.pendiente ? s.cita[lang] : `“${s.cita[lang]}”`;
-    q.classList.toggle('pend', !!s.pendiente);
-    const q2 = $('#storyquote2');
-    q2.hidden = !s.cita2; q2.textContent = s.cita2 ? `“${s.cita2[lang]}”` : '';
-    const nota = s.nota && s.nota[lang];
-    $('#storyaudio').innerHTML = clipsHTML(s) + (nota ? `<p class="note">${esc(nota)}</p>` : '');
-    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
-  }
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-
-  /* ---------- voices: one shared player ---------- */
+  /* ---------- one shared audio player ---------- */
   const player = new Audio();
   let playingBtn = null;
   const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
   const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
-  function clipsHTML(s) {
-    if (!s.clips || !s.clips.length) return '';
-    return `<ul class="clips">${s.clips.map((c) => `<li class="clip">
-      <button type="button" class="play" data-src="${esc(c.audio)}" aria-label="${lang === 'es' ? 'Escuchar' : 'Listen'}: ${esc(c[lang].slice(0, 40))}">${ICON_PLAY}</button>
-      <div class="cliptext"><p>“${esc(c[lang])}”</p>${c.tr && lang === 'es' ? `<p class="tr">${esc(c.tr)}</p>` : ''}<span class="prog"><i></i></span></div></li>`).join('')}</ul>`;
+  function clipHTML(c, who) {
+    return `<li class="clip">
+      <button type="button" class="play" data-src="${esc(c.audio)}" aria-label="${T('Escuchar', 'Listen')}: ${esc(c[lang].slice(0, 40))}">${ICON_PLAY}</button>
+      <div class="cliptext">${who ? `<span class="who">${esc(who)}</span>` : ''}<p>“${esc(c[lang])}”</p>${c.tr && lang === 'es' ? `<p class="tr">${esc(c.tr)}</p>` : ''}<span class="prog"><i></i></span></div></li>`;
   }
-  function resetBtn(b) { if (!b) return; b.innerHTML = ICON_PLAY; b.closest('.clip').classList.remove('playing'); b.closest('.clip').querySelector('.prog i').style.width = '0'; }
+  const clipsHTML = (s) => (s.clips && s.clips.length ? `<ul class="clips">${s.clips.map((c) => clipHTML(c)).join('')}</ul>` : '');
+  function resetBtn(b) { if (!b || !b.isConnected) return; b.innerHTML = ICON_PLAY; const li = b.closest('.clip'); li.classList.remove('playing'); li.querySelector('.prog i').style.width = '0'; }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.play'); if (!b) return;
     if (playingBtn === b && !player.paused) { player.pause(); resetBtn(b); playingBtn = null; return; }
@@ -194,42 +186,84 @@
     player.play().then(() => { b.innerHTML = ICON_PAUSE; b.closest('.clip').classList.add('playing'); }).catch(() => { resetBtn(b); playingBtn = null; });
   });
   player.addEventListener('timeupdate', () => {
-    if (!playingBtn || !player.duration) return;
+    if (!playingBtn || !playingBtn.isConnected || !player.duration) return;
     playingBtn.closest('.clip').querySelector('.prog i').style.width = (player.currentTime / player.duration * 100) + '%';
   });
   player.addEventListener('ended', () => { resetBtn(playingBtn); playingBtn = null; });
+
+  /* ---------- story cards (December) ---------- */
+  const dlg = $('#story');
+  const MODE = { tia: 'luz', madre: 'fiesta', padre: 'fiesta', segunda: 'fiesta', novuelve: 'oscura', rentada: 'rentada' };
+  const STATE = {
+    luz: ['Luz prendida todo el año', 'Lit all year'], fiesta: ['Luz prendida en diciembre', 'Lit in December'],
+    oscura: ['La luz nunca se prende', 'The light never comes on'], rentada: ['Con luz, pero no por sus dueños', 'Lit, but not by its owners']
+  };
+  function openStory(id) {
+    const s = story(id); if (!s) return;
+    const mode = MODE[id];
+    $('#storyimg').innerHTML = houseSVG(mode) + `<span class="state s-${mode}">${esc(STATE[mode][lang === 'es' ? 0 : 1])}</span>`;
+    $('#storyrole').textContent = s.rol[lang];
+    $('#storywho').textContent = s.quien[lang];
+    const hasClips = s.clips && s.clips.length;
+    const q = $('#storyquote');
+    q.hidden = !!hasClips; q.textContent = `“${s.cita[lang]}”`; q.classList.remove('pend');
+    const q2 = $('#storyquote2');
+    q2.hidden = !!hasClips || !s.cita2; q2.textContent = s.cita2 ? `“${s.cita2[lang]}”` : '';
+    const nota = s.nota && s.nota[lang];
+    $('#storyaudio').innerHTML = clipsHTML(s) + (!hasClips ? `<p class="note">${T('Respuestas escritas, tal como las escribió.', 'Written answers, quoted as written.')}</p>` : '') + (nota ? `<p class="note">${esc(nota)}</p>` : '');
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { if (playingBtn && dlg.contains(playingBtn)) { player.pause(); resetBtn(playingBtn); playingBtn = null; } });
 
+  /* ---------- voices section ---------- */
   const TAGS = { vive: ['Vive en Huetamo', 'Lives in Huetamo'], regresa: ['Regresa cada diciembre', 'Returns every December'],
     segunda: ['Segunda generación', 'Second generation'], novuelve: ['No ha podido volver', 'Can’t go back'], rentada: ['Casa rentada', 'Rented house'] };
   const ORDER = ['madre', 'padre', 'segunda', 'novuelve', 'tia', 'rentada'];
   function renderPeople() {
     $('#people').innerHTML = ORDER.map((id) => {
-      const s = C.historias.find((x) => x.id === id); if (!s) return '';
+      const s = story(id); if (!s) return '';
       const body = s.clips && s.clips.length ? clipsHTML(s)
-        : `<p class="written">“${esc(s.cita[lang])}”</p>${s.cita2 ? `<p class="written">“${esc(s.cita2[lang])}”</p>` : ''}<p class="note light">${lang === 'es' ? 'Respuestas escritas, tal como las escribió.' : 'Written answers, quoted as written.'}</p>`;
+        : `<p class="written">“${esc(s.cita[lang])}”</p>${s.cita2 ? `<p class="written">“${esc(s.cita2[lang])}”</p>` : ''}<p class="note light">${T('Respuestas escritas, tal como las escribió.', 'Written answers, quoted as written.')}</p>`;
       return `<article class="person t-${s.tipo}"><span class="ptag">${esc(TAGS[s.tipo][lang === 'es' ? 0 : 1])}</span>
         <h3>${esc(s.quien[lang])}</h3><p class="prol">${esc(s.rol[lang])}</p>${body}${s.nota && s.nota[lang] ? `<p class="note light">${esc(s.nota[lang])}</p>` : ''}</article>`;
     }).join('');
-    $('#vprev').setAttribute('aria-label', lang === 'es' ? 'Anterior' : 'Previous');
-    $('#vnext').setAttribute('aria-label', lang === 'es' ? 'Siguiente' : 'Next');
+    $('#vprev').setAttribute('aria-label', T('Anterior', 'Previous'));
+    $('#vnext').setAttribute('aria-label', T('Siguiente', 'Next'));
   }
   const stepPeople = (d) => { const el = $('#people'), card = el.firstElementChild; if (card) el.scrollBy({ left: d * (card.offsetWidth + 14), behavior: reduce ? 'auto' : 'smooth' }); };
   $('#vprev').addEventListener('click', () => stepPeople(-1));
   $('#vnext').addEventListener('click', () => stepPeople(1));
 
-  /* ---------- before / after ---------- */
-  function compare(el, a, b) {
-    const L = (k) => el.dataset[k + (lang === 'es' ? 'Es' : 'En')];
-    el.innerHTML = `<div class="side a">${a}</div><div class="side b">${b}</div><span class="lab a">${esc(L('a'))}</span><span class="lab b">${esc(L('b'))}</span><span class="handle"></span>
-      <input type="range" min="0" max="100" value="${el.dataset.v || 50}" aria-label="${esc(L('a'))} / ${esc(L('b'))}">`;
-    const inp = el.querySelector('input');
-    const set = () => { el.style.setProperty('--cut', inp.value + '%'); el.dataset.v = inp.value; };
-    inp.addEventListener('input', set); set();
+  /* ---------- tourism theory ---------- */
+  function renderTheory() {
+    $('#theory').innerHTML = C.teoria.map((t, k) => {
+      const [title, idea] = t[lang];
+      let ev = '';
+      if (t.clip) {
+        const c = allClips[t.clip], owner = ownerOf(c);
+        ev = `<ul class="clips one">${clipHTML(c, owner ? owner.etiqueta[lang] : T('La mamá', 'The mom'))}</ul>`;
+      } else if (t.cita === 'economia') {
+        ev = `<blockquote class="tq">“${esc(C.citaEconomia[lang])}”<span>— ${esc(T('La tía', 'The aunt'))}</span></blockquote>`;
+      }
+      return `<article class="tcard"><span class="tnum" aria-hidden="true">${k + 1}</span><p class="tauthor">${esc(t.autor)}</p><h3>${esc(title)}</h3><p class="tidea">${esc(idea)}</p>
+        <p class="tin">${T('En Huetamo', 'In Huetamo')}</p>${ev}</article>`;
+    }).join('');
   }
-  function renderCompares() {
-    compare($('#mismaCompare'), photoOr(C.mismaCasa.antes, houseSVG(false)), photoOr(C.mismaCasa.despues, houseSVG(true)));
-    compare($('#serCompare'), streetSVG('ser'), streetSVG('visitar'));
+
+  /* ---------- ser o visitar: the tourist chart ---------- */
+  const MARK = { s: ['✓', 'Sí', 'Yes', 'yes'], n: ['✕', 'No', 'No', 'no'], m: ['~', 'Más o menos', 'Partly', 'part'], x: ['—', 'No puede viajar', 'Can’t travel', 'cant'] };
+  function renderMatrix() {
+    const M = C.matriz, crit = M.criterios[lang];
+    const head = `<tr><th scope="col"><span class="sr">${T('Criterio', 'Criterion')}</span></th>${M.personas.map((p) => `<th scope="col"><span class="pname">${esc(p[lang][0])}</span><span class="prole">${esc(p[lang][1])}</span></th>`).join('')}</tr>`;
+    const rowsH = crit.map((c, i) => `<tr><th scope="row">${esc(c)}</th>${M.personas.map((p) => {
+      const mk = MARK[p.marcas[i]];
+      return `<td data-l="${esc(p[lang][0])}"><span class="mk mk-${mk[3]}" aria-hidden="true">${mk[0]}</span><span class="mkt">${esc(lang === 'es' ? mk[1] : mk[2])}</span></td>`;
+    }).join('')}</tr>`).join('');
+    const V = { tia: T('No. Es quien recibe.', 'No. She’s the host.'), madre: T('Sí, en su propia tierra.', 'Yes, in their own land.'), segunda: T('Sí, con raíces.', 'Yes, with roots.'), novuelve: T('No puede serlo.', 'Can’t be one.') };
+    const verdict = `<tr class="verdict"><th scope="row">${T('¿Es turista?', 'A tourist?')}</th>${M.personas.map((p) => `<td data-l="${esc(p[lang][0])}"><strong>${esc(V[p.id])}</strong></td>`).join('')}</tr>`;
+    $('#matrix').innerHTML = `<p class="mread">${esc(M.lectura[lang])}</p><div class="mscroll"><table class="mtable stack"><thead>${head}</thead><tbody>${rowsH}${verdict}</tbody></table></div>
+      <p class="mnote">${T('El cuarto criterio también es de Urry y Larsen: el turismo separa lo cotidiano de lo extraordinario. Para mamá y papá, Huetamo fue su vida diaria. Para la prima, siempre fue una visita.', 'The fourth criterion is also from Urry and Larsen: tourism separates the everyday from the extraordinary. For mom and dad, Huetamo was daily life. For the cousin, it was always a visit.')}</p>`;
   }
 
   /* ---------- definitions + quiz ---------- */
@@ -258,7 +292,7 @@
     const r = !n ? R.vacio : pct < 34 ? R.residente : pct < 67 ? R.visitante : R.turista;
     const m = $('#marker'); m.hidden = !n; m.style.left = pct + '%';
     $('#rtitle').textContent = r[0]; $('#rtext').textContent = r[1];
-    $('#progress').textContent = lang === 'es' ? `${n} de ${C.quiz.length} preguntas contestadas` : `${n} of ${C.quiz.length} questions answered`;
+    $('#progress').textContent = T(`${n} de ${C.quiz.length} preguntas contestadas`, `${n} of ${C.quiz.length} questions answered`);
   }
   $('#reset').addEventListener('click', () => { Object.keys(answers).forEach((k) => delete answers[k]); renderQuiz(); });
 
@@ -267,20 +301,18 @@
     const Q = C.quiero[lang], G = C.meGusta[lang];
     $('#quiero').innerHTML = Q.map((x, k) => `<button type="button" class="choice" data-k="${k}" aria-pressed="${k === want}">${esc(x[0])}</button>`).join('');
     $('#megusta').innerHTML = G.map((x, k) => `<button type="button" class="choice" data-k="${k}" aria-pressed="${k === like}">${esc(x[0])}</button>`).join('');
-    $('#quiero').setAttribute('aria-label', lang === 'es' ? 'Quiero' : 'I want');
-    $('#megusta').setAttribute('aria-label', lang === 'es' ? 'Me gusta' : 'I like');
+    $('#quiero').setAttribute('aria-label', T('Quiero', 'I want'));
+    $('#megusta').setAttribute('aria-label', T('Me gusta', 'I like'));
     const place = C.directorio.find((d) => d.id === G[like][2]);
-    const line = lang === 'es'
-      ? `Quiero gastar en Huetamo para ${Q[want][1]}, y me gusta ${G[like][1]}.`
-      : `I want to spend in Huetamo to ${Q[want][1]}, and I like ${G[like][1]}.`;
+    const line = T(`Quiero gastar en Huetamo para ${Q[want][1]}, y me gusta ${G[like][1]}.`, `I want to spend in Huetamo to ${Q[want][1]}, and I like ${G[like][1]}.`);
     $('#planline').textContent = line;
     $('#pickname').textContent = place[lang][1];
     $('#pickwhy').textContent = place[lang][2];
-    const msg = `${line} ${lang === 'es' ? 'Me proponen' : 'Suggested'}: ${place[lang][1]}. #HuetAño ${location.href.split('#')[0]}`;
+    const msg = `${line} ${T('Me proponen', 'Suggested')}: ${place[lang][1]}. #HuetAño ${location.href.split('#')[0]}`;
     $('#wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
     $('#copy').onclick = () => {
       navigator.clipboard && navigator.clipboard.writeText(msg).then(() => {
-        $('#copy').textContent = lang === 'es' ? '¡Copiado!' : 'Copied!';
+        $('#copy').textContent = T('¡Copiado!', 'Copied!');
         setTimeout(() => { $('#copy').textContent = $('#copy').dataset[lang]; }, 1600);
       }).catch(() => {});
     };
@@ -293,6 +325,10 @@
   function renderEcon() { const e = C.citaEconomia; $('#econquote').textContent = `“${e[lang]}”`; $('#econwho').textContent = '— ' + e.quien[lang]; }
   function renderSources() { $('#fuenteslist').innerHTML = C.fuentes.map((f) => `<li>${esc(f)}</li>`).join(''); }
 
-  function renderAll() { renderMonth(); renderCompares(); renderDefs(); renderQuiz(); renderPlanner(); renderEcon(); renderSources(); renderPeople(); }
+  function renderAll() {
+    if (playingBtn) { player.pause(); playingBtn = null; }
+    $('#chclip').dataset.key = '';
+    renderMonth(); renderPeople(); renderTheory(); renderMatrix(); renderDefs(); renderQuiz(); renderPlanner(); renderEcon(); renderSources();
+  }
   applyLang();
 }
