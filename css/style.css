@@ -186,7 +186,7 @@ legend{padding:0 6px;font-family:Rubik,sans-serif;font-weight:500;font-size:19px
 
 /* fuentes + footer */
 .sources{padding-left:1.2em}
-.sources li{margin-bottom:10px}
+.sources li{margin-bottom:10px;overflow-wrap:anywhere}
 .foot{background:var(--night);color:#d8d0e0;padding:28px max(5vw,16px);font-size:15px}
 .foot p{max-width:1180px;margin:0 auto 6px}
 

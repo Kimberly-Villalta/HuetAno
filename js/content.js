@@ -148,8 +148,8 @@ window.CONTENT = {
         { autor: 'Urry y Larsen, The Tourist Gaze 3.0, p. 4', cita: 'There is intention to return ‘home’ within a relatively short period of time.',
           tr: 'Hay intención de regresar “a casa” en un tiempo relativamente corto.',
           es: 'El turista siempre piensa volver a casa. Pero cuando regresas a Huetamo en diciembre, ¿cuál es la casa?', en: 'A tourist always plans to go back home. But when you return to Huetamo in December, which one is home?' },
-        { autor: 'El País, “Los turistas siempre son los otros” (2026)', cita: '',
-          es: 'Nadie se siente turista: el turista siempre es el otro. En Huetamo, el paisano tampoco se ve como turista.', en: 'Nobody feels like a tourist: the tourist is always someone else. In Huetamo, the paisano doesn’t see himself as one either.' }
+        { autor: 'Ana Iris Simón, “Los turistas siempre son los otros”, El País (2026)', cita: 'Porque los turistas siempre son los otros.',
+          es: 'Simón ve un video contra los turistas en Granada y luego su celular le recuerda sus propias fotos de turista ahí. En Huetamo, el paisano tampoco se ve como turista.', en: 'Simón watches a video against tourists in Granada, then her phone reminds her of her own tourist photos there. In Huetamo, the paisano doesn’t see himself as a tourist either.' }
       ],
       sentidos: [
         { quien: 'madre', clip: 'madre-sola', es: 'Volver es llenar la casa que pasa el año sola.', en: 'Going back means filling the house that sits empty all year.' },
@@ -163,8 +163,8 @@ window.CONTENT = {
         { autor: 'Culler, “The Semiotics of Tourism”', cita: 'The tourist is interested in everything as a sign of itself.',
           tr: 'Al turista le interesa todo como signo de sí mismo.',
           es: 'Para reconectar, la comida, la música y los objetos se vuelven señales de “lo nuestro”. Los uchepos se vuelven “tamales de elote”; las playeras dicen “raíces”.', en: 'To reconnect, food, music and objects become signs of “ours.” Uchepos become “corn tamales”; T-shirts say “roots.”' },
-        { autor: 'Crouch, “Flirting with Space”', cita: '',
-          es: 'El turismo se vive con el cuerpo: se come, se baila, se escucha. Por eso reconectar pasa por la comida y la música.', en: 'Tourism is lived with the body: eating, dancing, listening. That’s why reconnecting goes through food and music.' }
+        { autor: 'Crouch, “Flirting with Space”, p. 29', cita: 'The feeling of being together can animate the space.', tr: 'El sentimiento de estar juntos puede darle vida al lugar.',
+          es: 'El turismo se vive con el cuerpo y con otros: se come, se baila, se escucha en familia. Por eso reconectar pasa por la comida, la música y la fiesta.', en: 'Tourism is lived with the body and with others: eating, dancing, listening as a family. That’s why reconnecting goes through food, music and the fiesta.' }
       ],
       sentidos: [
         { quien: 'segunda', clip: 'prima-ellos', es: 'Reconectar con raíces que conoce por las historias de sus papás.', en: 'Reconnecting with roots she knows from her parents’ stories.' },
@@ -192,10 +192,10 @@ window.CONTENT = {
         { autor: 'Graburn, “Tourism: The Sacred Journey”', cita: 'functionally and symbolically equivalent to other institutions that humans use to embellish and add meaning to their lives',
           tr: 'equivalente, en su función y su símbolo, a otras instituciones que los humanos usan para adornar y darle sentido a su vida',
           es: 'Las vacaciones son un tiempo especial que se espera todo el año. Para los paisanos, ese tiempo es diciembre en Huetamo.', en: 'Vacation is special time you wait for all year. For paisanos, that time is December in Huetamo.' },
-        { autor: 'Berlanga, Bienvenido Mr. Marshall (1953)', cita: '',
-          es: 'Como en la película, el pueblo se arregla para recibir a los que llegan: “arreglan las calles, adornan las calles”.', en: 'Like in the film, the town dresses up to welcome those arriving: “they fix the streets, they decorate the streets.”' },
-        { autor: 'Mazorra-Rodríguez, Nofre y García Ruiz (2026)', cita: '',
-          es: 'En Madrid el turismo saca a los vecinos. En Huetamo, los turistas son los que se fueron, y los precios suben cuando llegan.', en: 'In Madrid, tourism pushes residents out. In Huetamo, the tourists are the ones who left, and prices rise when they arrive.' }
+        { autor: 'Richardson, “Reimagining Nation in ¡Bienvenido, Mr. Marshall!”', cita: 'converting it into an image pleasing to their American visitors', tr: 'convirtiéndolo en una imagen que les guste a sus visitantes americanos',
+          es: 'Como en la película de Berlanga, el pueblo se arregla para recibir a los que llegan: “arreglan las calles, adornan las calles”.', en: 'Like in Berlanga’s film, the town dresses up to welcome those arriving: “they fix the streets, they decorate the streets.”' },
+        { autor: 'Mazorra, Nofre y García Ruiz (2026), párr. 40', cita: 'live increasingly at the expense of the needs of a tourist and transient population', tr: 'viven cada vez más para las necesidades de una población turista y pasajera',
+          es: 'En Madrid el turismo saca a los vecinos. En Huetamo, la población pasajera es la que se fue, y los precios suben cuando llega.', en: 'In Madrid, tourism pushes residents out. In Huetamo, the transient population is the people who left, and prices rise when they arrive.' }
       ],
       sentidos: [
         { quien: 'padre', clip: 'padre-vacaciones', es: 'Vacaciones en su propio pueblo.', en: 'A vacation in his own hometown.' },
@@ -293,8 +293,9 @@ window.CONTENT = {
     'Ettinger McEnulty, Catherine Rose, Salvador García Espinosa y Juan Alberto Bedolla Arroyo. “Vivienda, identidad y migración en Michoacán.” Uaricha, vol. 2, núm. 6, 2005, pp. 54-64.',
     '“Expo Feria Huetamo 2025: ¿Qué artistas darán concierto HOY 27 de diciembre en Michoacán?” La Mejor, 27 dic. 2025.',
     'Berlanga, Luis García, director. Bienvenido Mr. Marshall. 1953.',
-    'Crouch, David. “Flirting with Space: Tourism Geographies as Sensuous/Expressive Practices.” Seductions of Place, editado por Carolyn Cartier y Alan A. Lew, Routledge, 2005.',
-    '“Los turistas siempre son los otros.” El País, 1 jul. 2026.',
+    'Crouch, David. “Flirting with Space: Tourism Geographies as Sensuous/Expressive Practices.” Seductions of Place, editado por Carolyn Cartier y Alan A. Lew, Routledge, 2005, pp. 23–35.',
+    'Simón, Ana Iris. “Los turistas siempre son los otros.” El País, 1 ago. 2026.',
+    'Richardson, Nathan E. “Reimagining Nation in ¡Bienvenido, Mr. Marshall!” Ciberletras, vol. 10, www.lehman.cuny.edu/ciberletras/v10/richardson.html.',
     'Medina, Alberto. Descripción del curso. In the Eyes of Another: Tourism and National Identity in Contemporary Spain, Columbia University, otoño 2026.',
     'Graburn, Nelson H. H. “Tourism: The Sacred Journey.” Hosts and Guests: The Anthropology of Tourism, editado por Valene L. Smith, U of Pennsylvania P, 2012.',
     'Hernández, César. “¡Ora Coch@s! De Michoacán Pa’l World: El Huache Calentano Playeras & Recuerditos.” Changoonga, 23 ene. 2021.',
@@ -302,7 +303,7 @@ window.CONTENT = {
     'Huang, Wei-Jue, Gregory Ramshaw y William C. Norman. “Homecoming or Tourism? Diaspora Tourism Experience of Second-Generation Immigrants.” Tourism Geographies, vol. 18, núm. 1, 2016, pp. 59-79.',
     'Instituto Nacional de Estadística y Geografía (INEGI). Censo de Población y Vivienda 2020.',
     '“Ir a ver a mis hijos a Estados Unidos me cambió la vida: Paloma Mensajera.” Altorre, 6 mar. 2020.',
-    'Mazorra-Rodríguez, Álvaro, Jordi Nofre y Manuel García Ruiz. “The Interplay between Gentrification and Touristification as the Main Driver of the Suburbanization of Poverty in Contemporary Madrid.” Cidades, Comunidades e Territórios, núm. 51, 2026.',
+    'Mazorra, Álvaro, Jordi Nofre y Manuel García Ruiz. “The Interplay between Gentrification and Touristification as the Main Driver of the Suburbanization of Poverty in Contemporary Madrid.” Cidades, Comunidades e Territórios, núm. 51, 2026.',
     'Morales, Yolanda. “Remesas recibidas por mexicanos en el 2025 mostraron caída de 4.6%.” El Economista, 3 feb. 2026.',
     'Rojas Rangel, Teresa. “La crisis del sector rural y el coste migratorio en México.” Iberóforum, vol. 4, núm. 8, 2009, pp. 40-81.',
     'Secretaría de Economía. “Huetamo.” Data México. Consultado el 5 nov. 2026.',
