@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261210b">
 </head>
 <body>
 <a class="skip" href="#casas" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
@@ -124,14 +124,14 @@
         <div class="scalelabels"><span data-es="Residente" data-en="Resident">Residente</span><span data-es="Visitante" data-en="Visitor">Visitante</span><span data-es="Turista" data-en="Tourist">Turista</span></div>
         <p class="result"><strong id="rtitle"></strong> <span id="rtext"></span></p>
         <p class="progress" id="progress"></p>
-        <details class="meaning" id="meaning">
-          <summary data-es="¿Qué significa?" data-en="What does it mean?">¿Qué significa?</summary>
-          <div class="mbox">
+        <div class="meaning" id="meaning">
+          <button type="button" class="mtoggle" id="mtoggle" aria-expanded="false" aria-controls="mbox"><span data-es="¿Qué significa?" data-en="What does it mean?">¿Qué significa?</span> <i aria-hidden="true">+</i></button>
+          <div class="mbox" id="mbox" hidden>
             <p class="mintro" id="mintro"></p>
             <div class="mtabs" id="mtabs" role="tablist"></div>
             <div class="mpanel" id="mpanel" role="tabpanel"></div>
           </div>
-        </details>
+        </div>
       </div>
       <button type="button" class="outline darkbtn" id="reset" data-es="Empezar otra vez" data-en="Start over">Empezar otra vez</button>
     </div>
@@ -203,7 +203,7 @@
 
 <div id="confetti" aria-hidden="true"></div>
 
-<script src="js/content.js"></script>
-<script src="js/app.js"></script>
+<script src="js/content.js?v=20261210b"></script>
+<script src="js/app.js?v=20261210b"></script>
 </body>
 </html>

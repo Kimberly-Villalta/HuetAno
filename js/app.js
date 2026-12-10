@@ -296,6 +296,11 @@
     const r = M[meanKey];
     $('#mpanel').innerHTML = `<p>${esc(r[1])}</p><p><strong>${esc(M.implica)}</strong> ${esc(r[2])}</p>`;
   }
+  $('#mtoggle').addEventListener('click', () => {
+    const open = $('#mtoggle').getAttribute('aria-expanded') !== 'true';
+    $('#mtoggle').setAttribute('aria-expanded', open); $('#mbox').hidden = !open;
+    $('#mtoggle i').textContent = open ? '–' : '+';
+  });
   $('#mtabs').addEventListener('click', (e) => { const b = e.target.closest('.mtab'); if (!b) return; meanKey = b.dataset.k; renderMeaning(); });
   $('#reset').addEventListener('click', () => { Object.keys(answers).forEach((k) => delete answers[k]); renderQuiz(); });
 
