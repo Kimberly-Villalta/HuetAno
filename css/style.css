@@ -450,14 +450,17 @@ html.intro-on,html.intro-on body{overflow:hidden}
 .gracias-t .tag{display:block;margin-top:10px;font-size:.45em;color:#fff}
 @keyframes gfloat{from{transform:translateY(-6px) rotate(-5deg)}to{transform:translateY(8px) rotate(5deg)}}
 @keyframes wave{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
-.peek{position:fixed;bottom:18px;z-index:60;width:clamp(52px,6vw,74px);pointer-events:none}
-.peek.left{left:12px}.peek.right{right:12px}
-.peek .bub{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:4px;background:#fff;color:#2a0f2a;font:700 13px/1 Rubik,sans-serif;padding:6px 9px;border-radius:12px;white-space:nowrap}
-.peek.pop{animation:popin 4.6s cubic-bezier(.3,1.6,.5,1) forwards}
-.peek.float.left{animation:floatL 4.6s ease-in-out forwards}.peek.float.right{animation:floatR 4.6s ease-in-out forwards}
-@keyframes popin{0%{transform:translateY(140%) scale(.6)}12%{transform:translateY(0) scale(1.08)}18%{transform:scale(1)}82%{transform:translateY(0) rotate(0)}100%{transform:translateY(160%) rotate(10deg)}}
-@keyframes floatL{0%{transform:translate(-160%,-30px) rotate(-30deg)}22%{transform:translate(0,0) rotate(6deg)}50%{transform:translate(8px,-10px) rotate(-6deg)}78%{transform:translate(0,0) rotate(4deg)}100%{transform:translate(-170%,-60px) rotate(-40deg)}}
-@keyframes floatR{0%{transform:translate(160%,-30px) rotate(30deg)}22%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(-8px,-10px) rotate(6deg)}78%{transform:translate(0,0) rotate(-4deg)}100%{transform:translate(170%,-60px) rotate(40deg)}}
-@media (max-width:700px){.peek{bottom:78px}}
+.peek{position:fixed;z-index:60;width:clamp(52px,6vw,74px);pointer-events:none}
+.peek.float{animation:peekFloat 4.6s ease-in-out forwards}
+.peek.pop{animation:peekPop 4.6s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes peekFloat{0%{transform:var(--from) rotate(var(--tilt))}22%{transform:translate(0,0) rotate(6deg)}50%{transform:translate(6px,-10px) rotate(-6deg)}78%{transform:translate(0,0) rotate(4deg)}100%{transform:var(--from) rotate(calc(var(--tilt) * -1))}}
+@keyframes peekPop{0%{transform:scale(0) rotate(var(--tilt))}12%{transform:scale(1.15) rotate(0)}18%{transform:scale(1)}82%{transform:scale(1) rotate(-4deg)}100%{transform:scale(0) rotate(calc(var(--tilt) * -1))}}
 @media print{.peek{display:none}}
 .gracias .pink{color:#ff2d95}
+.credits{max-width:640px;margin:34px auto 0;font-size:17px;line-height:1.45}
+.credits h3{margin:22px 0 4px;font:700 13px/1.2 Rubik,sans-serif;color:#ff9ad5;text-transform:none;letter-spacing:.02em}
+.credits p{margin:0;color:#f4ecff}
+.srcbtn{display:inline-block;margin-top:28px;border:2px solid #ffd166;color:#ffd166;border-radius:999px;padding:9px 18px;font-weight:700;text-decoration:none}
+.srcbtn:hover{background:#ffd166;color:#1a1030}
+.gracias{padding-bottom:56px}
+@media (max-width:700px){.gracias{padding-bottom:110px}}

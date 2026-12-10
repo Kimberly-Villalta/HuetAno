@@ -34,10 +34,14 @@
   const MIN_GAP = 35000; // at most one visit every 35 s
   function visit() {
     busy = true; last = Date.now(); travelled = 0;
-    const kind = Math.random() < .5 ? 'float' : 'pop', side = Math.random() < .5 ? 'left' : 'right';
-    const d = document.createElement('div');
-    d.className = `peek ${kind} ${side}`;
-    d.innerHTML = `<span class="bub">${document.documentElement.lang === 'en' ? 'Hi!' : '¡Hola!'}</span>` + svg(BAND[(Math.random() * 4) | 0]);
+    const d = document.createElement('div'), edge = ['left', 'right', 'top', 'bottom'][(Math.random() * 4) | 0];
+    const along = (15 + Math.random() * 65).toFixed(0) + '%', off = 120 + 'vmax';
+    const top = innerWidth <= 700 ? 70 : 80, bottom = innerWidth <= 700 ? 78 : 14;
+    const pos = { left: `left:10px;top:${along}`, right: `right:10px;top:${along}`, top: `top:${top}px;left:${along}`, bottom: `bottom:${bottom}px;left:${along}` }[edge];
+    const from = { left: '-160%,0', right: '160%,0', top: '0,-200%', bottom: '0,200%' }[edge];
+    d.className = 'peek ' + (Math.random() < .5 ? 'float' : 'pop');
+    d.style.cssText = `${pos};--from:translate(${from});--tilt:${(Math.random() * 60 - 30).toFixed(0)}deg`;
+    d.innerHTML = svg(BAND[(Math.random() * 4) | 0]);
     document.body.appendChild(d);
     setTimeout(() => { d.remove(); busy = false; }, 4600);
   }
