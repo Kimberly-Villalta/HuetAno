@@ -285,8 +285,18 @@
     const r = !n ? R.vacio : pct < 34 ? R.residente : pct < 67 ? R.visitante : R.turista;
     const m = $('#marker'); m.hidden = !n; m.style.left = pct + '%';
     $('#rtitle').textContent = r[0]; $('#rtext').textContent = r[1];
+    meanKey = !n ? meanKey : pct < 34 ? 'residente' : pct < 67 ? 'visitante' : 'turista'; renderMeaning();
     $('#progress').textContent = T(`${n} de ${C.quiz.length} preguntas contestadas`, `${n} of ${C.quiz.length} questions answered`);
   }
+  let meanKey = 'residente';
+  function renderMeaning() {
+    const M = C.significado[lang];
+    $('#mintro').textContent = M.intro;
+    $('#mtabs').innerHTML = ['residente', 'visitante', 'turista'].map((k) => `<button type="button" role="tab" class="mtab mt-${k}" data-k="${k}" aria-selected="${k === meanKey}">${esc(M[k][0])}</button>`).join('');
+    const r = M[meanKey];
+    $('#mpanel').innerHTML = `<p>${esc(r[1])}</p><p><strong>${esc(M.implica)}</strong> ${esc(r[2])}</p>`;
+  }
+  $('#mtabs').addEventListener('click', (e) => { const b = e.target.closest('.mtab'); if (!b) return; meanKey = b.dataset.k; renderMeaning(); });
   $('#reset').addEventListener('click', () => { Object.keys(answers).forEach((k) => delete answers[k]); renderQuiz(); });
 
   /* ---------- #HuetAño ---------- */
@@ -297,7 +307,7 @@
     $('#quiero').setAttribute('aria-label', T('Quiero', 'I want'));
     $('#megusta').setAttribute('aria-label', T('Me gusta', 'I like'));
     const place = C.directorio.find((d) => d.id === G[like][2]);
-    const line = T(`Quiero gastar en Huetamo para ${Q[want][1]}, y me gusta ${G[like][1]}.`, `I want to spend in Huetamo to ${Q[want][1]}, and I like ${G[like][1]}.`);
+    const line = T(`Quiero acercarme a Huetamo para ${Q[want][1]}, y me gusta ${G[like][1]}.`, `I want to connect with Huetamo to ${Q[want][1]}, and I like ${G[like][1]}.`);
     $('#planline').textContent = line;
     $('#pickname').textContent = place[lang][1];
     $('#pickwhy').textContent = place[lang][2];

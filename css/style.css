@@ -423,3 +423,16 @@ mark.kw{color:inherit;border-radius:4px;padding:0 3px;border-bottom:3px solid}
 .lq{margin:0 0 8px;font-family:Rubik,sans-serif;font-size:1.08em;line-height:1.35}
 .ltr{display:block;margin-top:4px;font-family:'Atkinson Hyperlegible',sans-serif;font-size:.85em;color:var(--muted)}
 .lidea{margin:0;font-size:1em}
+.ways{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.ways li{background:#fff;border-radius:14px;padding:12px 14px;line-height:1.4;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.meaning{margin-top:14px}
+.meaning summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-weight:700;border:2px solid var(--gold);color:var(--gold);border-radius:999px;padding:8px 16px}
+.meaning summary::-webkit-details-marker{display:none}
+.meaning summary::after{content:'+';font-size:1.2em;line-height:1}
+.meaning[open] summary::after{content:'–'}
+.mbox{margin-top:14px;background:var(--cream);color:var(--ink);border-radius:16px;padding:16px 18px}
+.mintro{margin:0 0 12px;color:var(--muted)}
+.mtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.mtab{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
+.mtab[aria-selected="true"]{background:var(--ink);color:var(--cream)}
+.mpanel p{margin:0 0 10px;line-height:1.5}

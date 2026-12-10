@@ -135,7 +135,7 @@ window.CONTENT = {
     { href: '#voces', es: ['Escucha las voces', 'Las entrevistas, en clips cortos.'], en: ['Listen to the voices', 'The interviews, in short clips.'] },
     { href: '#palabras', es: ['Una palabra, muchos sentidos', 'Volver, reconectar, nostalgia y vacaciones, con las lecturas de clase.'], en: ['One word, many meanings', 'Going back, reconnecting, nostalgia and vacation, with the class readings.'] },
     { href: '#ser', es: ['¿Ser o visitar?', 'Quién es turista, persona por persona. Y tu propio quiz.'], en: ['To be, or to visit?', 'Who is a tourist, person by person. Plus your own quiz.'] },
-    { href: '#huetano', es: ['#HuetAño', 'Gastar en Huetamo todo el año.'], en: ['#HuetAño', 'Spend in Huetamo all year long.'] },
+    { href: '#huetano', es: ['#HuetAño', 'Vivir y cuidar la cultura de Huetamo todo el año.'], en: ['#HuetAño', 'Living and caring for Huetamo’s culture all year.'] },
     { href: '#fuentes', es: ['Fuentes', 'Lecturas, datos y entrevistas.'], en: ['Sources', 'Readings, data and interviews.'] }
   ],
 
@@ -255,6 +255,24 @@ window.CONTENT = {
     }
   },
 
+  // ¿QUÉ SIGNIFICA? Se abre debajo de la escala del quiz.
+  significado: {
+    es: {
+      intro: 'Este resultado analiza cómo te relacionas con Huetamo según dónde vives, cuánto tiempo te quedas y qué buscas cuando vas. La escala usa la definición de turista de Urry y Larsen y puede cambiar a lo largo de la vida de una persona.',
+      residente: ['Residente', 'Vives en Huetamo la mayor parte del año y tu vida diaria está ahí, en el trabajo, la escuela, el mercado y las fiestas del pueblo. En diciembre recibes a quienes regresan, y tu casa, tu comida y tus costumbres se vuelven parte de lo que ellos vienen a buscar.', 'Tú mantienes las tradiciones como parte de la vida diaria. Cuando llegan visitantes, esas mismas tradiciones también se presentan para otros, y con el tiempo pueden cambiar para parecerse a lo que los visitantes esperan ver.'],
+      visitante: ['Visitante', 'Creciste en Huetamo o tienes familia ahí, pero hoy vives en otro lugar. Cuando regresas, te quedas con tu familia y participas en la vida de la casa, aunque sea por unas semanas.', 'Conoces el pueblo desde dentro y desde fuera. Puedes notar lo que ha cambiado y ayudar a que las costumbres de tu familia sigan vivas en los dos lugares.'],
+      turista: ['Turista en tu propia tierra', 'Huetamo es parte de tu historia familiar, pero lo vives como un viaje fuera de tu rutina. Vas por la feria, la comida y las fotos, y planeas volver a tu casa en otro lugar. Según Urry y Larsen, estas son las características de un turista.', 'No es algo malo, así pasa cuando una familia migra. Como explica Culler, el turista busca señales de una cultura, como los uchepos, la banda o una playera que dice “raíces”. Cuando el pueblo empieza a ofrecer esas señales para quienes llegan, la cultura se convierte en algo que se presenta y se vende. Un ejemplo es el desfile de Día de Muertos en la Ciudad de México, que empezó en 2016 después de aparecer en una película de James Bond. Por eso #HuetAño propone vivir la comida, la música y las costumbres de Huetamo todo el año, para que se conserven como parte de la vida del pueblo.'],
+      implica: '¿Qué implica?'
+    },
+    en: {
+      intro: 'This result looks at how you relate to Huetamo based on where you live, how long you stay and what you look for when you go. The scale uses Urry and Larsen’s definition of a tourist, and it can change over a person’s life.',
+      residente: ['Resident', 'You live in Huetamo most of the year, and your daily life is there: work, school, the market and the town’s fiestas. In December you welcome those who return, and your home, your food and your customs become part of what they come looking for.', 'You keep traditions alive as part of daily life. When visitors arrive, those same traditions are also presented for others, and over time they can change to look like what visitors expect to see.'],
+      visitante: ['Visitor', 'You grew up in Huetamo or have family there, but today you live somewhere else. When you go back, you stay with family and take part in home life, even if only for a few weeks.', 'You know the town from the inside and the outside. You can notice what has changed and help keep your family’s customs alive in both places.'],
+      turista: ['Tourist in your own land', 'Huetamo is part of your family history, but you experience it as a trip outside your routine. You go for the fair, the food and the photos, and you plan to return home somewhere else. For Urry and Larsen, these are the traits of a tourist.', 'It isn’t a bad thing; it happens when a family migrates. As Culler explains, tourists look for signs of a culture, like uchepos, the banda or a T-shirt that says “roots.” When the town starts offering those signs to the people who arrive, culture becomes something performed and sold. One example is Mexico City’s Day of the Dead parade, which began in 2016 after appearing in a James Bond film. That’s why #HuetAño proposes living Huetamo’s food, music and customs all year, so they are kept as part of the town’s life.'],
+      implica: 'What does it imply?'
+    }
+  },
+
   // Cita de la tía para la sección #HuetAño (tal como la escribió).
   citaEconomia: {
     es: 'Y se yena el mercado las tiendas los restaurantes y el tianguis [...] y suben muchos los presios y asi quedan yamo bajan al precio normal',
@@ -263,8 +281,8 @@ window.CONTENT = {
   },
 
   quiero: {
-    es: [['Consentir a mi familia', 'consentir a mi familia'], ['Darme un gusto', 'darme un gusto'], ['Descansar', 'descansar'], ['Celebrar algo', 'celebrar algo']],
-    en: [['Treat my family', 'treat my family'], ['Treat myself', 'treat myself'], ['Rest', 'rest'], ['Celebrate something', 'celebrate something']]
+    es: [['Consentir a mi familia', 'consentir a mi familia'], ['Aprender algo de allá', 'aprender algo de allá'], ['Descansar', 'descansar'], ['Celebrar algo', 'celebrar algo']],
+    en: [['Treat my family', 'treat my family'], ['Learn something from there', 'learn something from there'], ['Rest', 'rest'], ['Celebrate something', 'celebrate something']]
   },
 
   // Cada "me gusta" apunta a un lugar del directorio (por su id).
@@ -297,6 +315,7 @@ window.CONTENT = {
     'Simón, Ana Iris. “Los turistas siempre son los otros.” El País, 1 ago. 2026.',
     'Richardson, Nathan E. “Reimagining Nation in ¡Bienvenido, Mr. Marshall!” Ciberletras, vol. 10, www.lehman.cuny.edu/ciberletras/v10/richardson.html.',
     'Medina, Alberto. Descripción del curso. In the Eyes of Another: Tourism and National Identity in Contemporary Spain, Columbia University, otoño 2026.',
+    '“James Bond Inspires Mexico City’s First ‘Day of the Dead’ Parade.” ITV News, 30 oct. 2016.',
     'Graburn, Nelson H. H. “Tourism: The Sacred Journey.” Hosts and Guests: The Anthropology of Tourism, editado por Valene L. Smith, U of Pennsylvania P, 2012.',
     'Hernández, César. “¡Ora Coch@s! De Michoacán Pa’l World: El Huache Calentano Playeras & Recuerditos.” Changoonga, 23 ene. 2021.',
     'Hirai, Shinji. “La nostalgia. Emociones y significados en la migración trasnacional.” Nueva Antropología, vol. 27, núm. 81, 2014, pp. 77-94.',
