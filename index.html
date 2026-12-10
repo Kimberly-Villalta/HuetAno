@@ -17,7 +17,9 @@
   <a class="logo" href="#casas">#Huet<span>Año</span></a>
   <nav aria-label="Secciones" class="links">
     <a href="#casas" data-es="Las casas" data-en="The houses">Las casas</a>
+    <a href="#sobre" class="deskonly" data-es="Sobre" data-en="About">Sobre</a>
     <a href="#voces" data-es="Voces" data-en="Voices">Voces</a>
+    <a href="#palabras" data-es="Palabras" data-en="Words">Palabras</a>
     <a href="#turismo" data-es="¿Turismo?" data-en="Tourism?">¿Turismo?</a>
     <a href="#ser" data-es="¿Ser o visitar?" data-en="Be or visit?">¿Ser o visitar?</a>
     <a href="#huetano">#HuetAño</a>
@@ -33,8 +35,14 @@
 <main>
 <section id="casas" class="band night">
   <div class="wrap">
-    <h1 data-es="Las casas solas" data-en="The empty houses">Las casas solas</h1>
-    <p class="lede" data-es="Huetamo, Michoacán. Un pueblo que se llena una vez al año. Desliza los meses hasta diciembre." data-en="Huetamo, Michoacán. A town that fills up once a year. Slide through the months to December.">Huetamo, Michoacán. Un pueblo que se llena una vez al año. Desliza los meses hasta diciembre.</p>
+    <div class="hero">
+      <p class="kicker" data-es="Huetamo, Michoacán" data-en="Huetamo, Michoacán">Huetamo, Michoacán</p>
+      <h1 class="paradox"><span data-es="¿Turista en tu" data-en="A tourist in your">¿Turista en tu</span> <em data-es="propia tierra?" data-en="own land?">propia tierra?</em></h1>
+      <p class="lede big" data-es="Cada diciembre, las familias de Huetamo que viven en Estados Unidos regresan a su pueblo. ¿Vuelven a casa o se van de vacaciones?" data-en="Every December, Huetamo families who live in the United States return to their town. Are they going home, or going on vacation?">Cada diciembre, las familias de Huetamo que viven en Estados Unidos regresan a su pueblo. ¿Vuelven a casa o se van de vacaciones?</p>
+      <a class="btn yellow" href="#sobre" data-es="Sobre el proyecto →" data-en="About the project →">Sobre el proyecto →</a>
+    </div>
+    <h2 class="scenetitle" data-es="Las casas solas" data-en="The empty houses">Las casas solas</h2>
+    <p class="lede" data-es="Un pueblo que se llena una vez al año. Desliza los meses hasta diciembre." data-en="A town that fills up once a year. Slide through the months to December.">Un pueblo que se llena una vez al año. Desliza los meses hasta diciembre.</p>
 
     <div class="scene" id="scene">
       <div class="moon" aria-hidden="true"></div>
@@ -66,12 +74,39 @@
   </div>
 </section>
 
+<section id="sobre" class="band day sobre">
+  <div class="wrap">
+    <div class="about">
+      <div class="abouttext">
+        <h2 class="big" data-es="Sobre el proyecto" data-en="About the project">Sobre el proyecto</h2>
+        <p data-es="Huetamo es un pueblo de Tierra Caliente, en Michoacán, que vive de la migración. Cada diciembre regresan los que se fueron a Estados Unidos: se llenan las casas, el mercado y la feria. En enero, el pueblo se vacía otra vez." data-en="Huetamo is a town in Michoacán’s Tierra Caliente that lives off migration. Every December, those who left for the United States come back: the houses, the market and the feria fill up. In January, the town empties again.">Huetamo es un pueblo de Tierra Caliente, en Michoacán, que vive de la migración. Cada diciembre regresan los que se fueron a Estados Unidos: se llenan las casas, el mercado y la feria. En enero, el pueblo se vacía otra vez.</p>
+        <p data-es="Nos preguntamos si se puede ser turista en tu propia tierra. Para algunos, regresar es volver a casa. Para otros, es irse de vacaciones. Y para otros, es imposible." data-en="We ask whether you can be a tourist in your own land. For some, going back means going home. For others, it’s a vacation. And for others, it’s impossible.">Nos preguntamos si se puede ser turista en tu propia tierra. Para algunos, regresar es volver a casa. Para otros, es irse de vacaciones. Y para otros, es imposible.</p>
+        <p data-es="Lo contamos con las voces de nuestras familias: quienes regresan, quienes se quedan y quienes no pueden volver. Y proponemos algo concreto: #HuetAño, gastar en Huetamo todo el año, no solo en diciembre." data-en="We tell it through our families’ voices: those who return, those who stay, and those who can’t go back. And we propose something concrete: #HuetAño, spending in Huetamo all year, not just in December.">Lo contamos con las voces de nuestras familias: quienes regresan, quienes se quedan y quienes no pueden volver. Y proponemos algo concreto: #HuetAño, gastar en Huetamo todo el año, no solo en diciembre.</p>
+        <p class="note" data-es="Un proyecto de Kim Villalta y Luna Vargas Aparicio. Turismo e identidad nacional, Columbia University, 2026." data-en="A project by Kim Villalta and Luna Vargas Aparicio. Tourism and National Identity, Columbia University, 2026.">Un proyecto de Kim Villalta y Luna Vargas Aparicio. Turismo e identidad nacional, Columbia University, 2026.</p>
+      </div>
+      <nav class="sitemap" aria-labelledby="maptitle">
+        <h3 id="maptitle" data-es="Mapa del sitio" data-en="Site map">Mapa del sitio</h3>
+        <ol id="sitemap"></ol>
+      </nav>
+    </div>
+  </div>
+</section>
+
 <section id="voces" class="band night voces">
   <div class="wrap">
     <h2 class="big" data-es="Escucha las voces" data-en="Listen to the voices">Escucha las voces</h2>
     <p class="lede" data-es="Toca ▶ para escuchar. Cada clip dura menos de 15 segundos." data-en="Tap ▶ to listen. Each clip is under 15 seconds.">Toca ▶ para escuchar. Cada clip dura menos de 15 segundos.</p>
     <div class="vnav"><button type="button" class="arrow" id="vprev" aria-label="Anterior">‹</button><button type="button" class="arrow" id="vnext" aria-label="Siguiente">›</button></div>
     <div class="people" id="people"></div>
+  </div>
+</section>
+
+<section id="palabras" class="band day palabras">
+  <div class="wrap">
+    <h2 class="big" data-es="Una palabra, muchos sentidos" data-en="One word, many meanings">Una palabra, muchos sentidos</h2>
+    <p class="lede dark" data-es="Las mismas palabras significan cosas distintas para cada persona. Toca una palabra." data-en="The same words mean different things to each person. Tap a word.">Las mismas palabras significan cosas distintas para cada persona. Toca una palabra.</p>
+    <div class="words" id="words" role="tablist" aria-label="Palabras clave"></div>
+    <div class="wordpanel" id="wordpanel" role="tabpanel" aria-live="polite"></div>
   </div>
 </section>
 

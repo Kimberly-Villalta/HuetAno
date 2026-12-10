@@ -20,6 +20,14 @@
   allClips['madre-uchepos'] = { audio: 'assets/voces/madre-uchepos.m4a',
     es: 'Los ricos uchepos, que nosotros los conocemos por uchepos, y aquí en Estados Unidos se les dicen tamales de elote.',
     en: 'The delicious uchepos, which we know as uchepos, and here in the United States they call them corn tamales.' };
+  /* key words: highlight them inside every quote */
+  const KW = C.palabras.map((w) => ({ id: w.id, re: new RegExp(`(?<!\\p{L})(?:${w.marcar})(?!\\p{L})`, 'giu') }));
+  function hl(text) {
+    let out = esc(text);
+    KW.forEach((k) => { out = out.replace(k.re, (m) => `<mark class="kw kw-${k.id}">${m}</mark>`); });
+    return out;
+  }
+  let word = 'volver';
   const whoLabel = (s) => `${s.etiqueta[lang]} · ${s.gen[lang]}`;
   const ownerOf = (c) => C.historias.find((s) => (s.clips || []).some((x) => x.audio === c.audio));
 
@@ -175,7 +183,7 @@
   function clipHTML(c, who) {
     return `<li class="clip">
       <button type="button" class="play" data-src="${esc(c.audio)}" aria-label="${T('Escuchar', 'Listen')}: ${esc(c[lang].slice(0, 40))}">${ICON_PLAY}</button>
-      <div class="cliptext">${who ? `<span class="who">${esc(who)}</span>` : ''}<p>“${esc(c[lang])}”</p>${c.tr && lang === 'es' ? `<p class="tr">${esc(c.tr)}</p>` : ''}<span class="prog"><i></i></span></div></li>`;
+      <div class="cliptext">${who ? `<span class="who">${esc(who)}</span>` : ''}<p>“${hl(c[lang])}”</p>${c.tr && lang === 'es' ? `<p class="tr">${hl(c.tr)}</p>` : ''}<span class="prog"><i></i></span></div></li>`;
   }
   const clipsHTML = (s) => (s.clips && s.clips.length ? `<ul class="clips">${s.clips.map((c) => clipHTML(c)).join('')}</ul>` : '');
   function resetBtn(b) { if (!b || !b.isConnected) return; b.innerHTML = ICON_PLAY; const li = b.closest('.clip'); li.classList.remove('playing'); li.querySelector('.prog i').style.width = '0'; }
@@ -207,7 +215,7 @@
     $('#storywho').textContent = s.id === 'rentada' ? s.quien[lang] : `${s.quien[lang]} (${s.gen[lang]})`;
     const hasClips = s.clips && s.clips.length;
     const q = $('#storyquote');
-    q.hidden = !!hasClips; q.textContent = `“${s.cita[lang]}”`; q.classList.remove('pend');
+    q.hidden = !!hasClips; q.innerHTML = `“${hl(s.cita[lang])}”`; q.classList.remove('pend');
     const q2 = $('#storyquote2');
     q2.hidden = !!hasClips || !s.cita2; q2.textContent = s.cita2 ? `“${s.cita2[lang]}”` : '';
     const nota = s.nota && s.nota[lang];
@@ -225,7 +233,7 @@
     $('#people').innerHTML = ORDER.map((id) => {
       const s = story(id); if (!s) return '';
       const body = s.clips && s.clips.length ? clipsHTML(s)
-        : `<p class="written">“${esc(s.cita[lang])}”</p>${s.cita2 ? `<p class="written">“${esc(s.cita2[lang])}”</p>` : ''}<p class="note light">${T('Respuestas escritas, tal como las escribió.', 'Written answers, quoted as written.')}</p>`;
+        : `<p class="written">“${hl(s.cita[lang])}”</p>${s.cita2 ? `<p class="written">“${hl(s.cita2[lang])}”</p>` : ''}<p class="note light">${T('Respuestas escritas, tal como las escribió.', 'Written answers, quoted as written.')}</p>`;
       return `<article class="person t-${s.tipo}"><span class="ptag">${esc(TAGS[s.tipo][lang === 'es' ? 0 : 1])}</span>
         <h3>${esc(s.quien[lang])}${s.id === 'rentada' ? '' : ` <small class="gen">${esc(s.gen[lang])}</small>`}</h3><p class="prol">${esc(s.rol[lang])}</p>${body}${s.nota && s.nota[lang] ? `<p class="note light">${esc(s.nota[lang])}</p>` : ''}</article>`;
     }).join('');
@@ -245,7 +253,7 @@
         const c = allClips[t.clip], owner = ownerOf(c);
         ev = `<ul class="clips one">${clipHTML(c, whoLabel(owner || story('madre')))}</ul>`;
       } else if (t.cita === 'economia') {
-        ev = `<blockquote class="tq">“${esc(C.citaEconomia[lang])}”<span>— ${esc(whoLabel(story('tia')))}</span></blockquote>`;
+        ev = `<blockquote class="tq">“${hl(C.citaEconomia[lang])}”<span>— ${esc(whoLabel(story('tia')))}</span></blockquote>`;
       }
       return `<article class="tcard"><span class="tnum" aria-hidden="true">${k + 1}</span><p class="tauthor">${esc(t.autor)}</p><h3>${esc(title)}</h3><p class="tidea">${esc(idea)}</p>
         <p class="tin">${T('En Huetamo', 'In Huetamo')}</p>${ev}</article>`;
@@ -324,12 +332,38 @@
   $('#megusta').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { like = +b.dataset.k; renderPlanner(); } });
 
   function renderEcon() { const e = C.citaEconomia; $('#econquote').textContent = `“${e[lang]}”`; $('#econwho').textContent = '— ' + e.quien[lang]; }
+  /* ---------- site map ---------- */
+  function renderSitemap() {
+    $('#sitemap').innerHTML = C.mapa.map((m, i) => `<li><a href="${m.href}"><span class="smn" aria-hidden="true">${i + 1}</span><span><strong>${esc(m[lang][0])}</strong><span class="sml">${esc(m[lang][1])}</span></span></a></li>`).join('');
+  }
+
+  /* ---------- key words ---------- */
+  function renderWords() {
+    $('#words').innerHTML = C.palabras.map((w) => `<button type="button" role="tab" class="word kw-${w.id}" data-w="${w.id}" aria-selected="${w.id === word}">${esc(w[lang])}</button>`).join('');
+    const w = C.palabras.find((x) => x.id === word);
+    $('#wordpanel').innerHTML = `<p class="wbig"><mark class="kw kw-${w.id}">${esc(w[lang])}</mark></p><ul class="senses">${w.sentidos.map((x) => {
+      const p = story(x.quien);
+      let ev = '';
+      if (x.clip) ev = `<ul class="clips one">${clipHTML(allClips[x.clip])}</ul>`;
+      else if (x.cita === 'economia') ev = `<blockquote class="tq">“${hl(C.citaEconomia[lang])}”</blockquote>`;
+      else if (x.cita) ev = `<blockquote class="tq">“${hl(story(x.cita).cita[lang])}”</blockquote>`;
+      return `<li class="sense t-${p.tipo}"><div class="shead"><strong>${esc(p.etiqueta[lang])}</strong> <small>${esc(p.gen[lang])}</small></div><p class="smean">${esc(x[lang])}</p>${ev}</li>`;
+    }).join('')}</ul><p class="note">${T('Las frases cortas son nuestra lectura; las citas son sus palabras.', 'The short lines are our reading; the quotes are their words.')}</p>`;
+  }
+  $('#words').addEventListener('click', (e) => { const b = e.target.closest('.word'); if (!b) return; word = b.dataset.w; renderWords(); });
+  $('#words').addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const ids = C.palabras.map((w) => w.id), i = ids.indexOf(word);
+    word = ids[(i + (e.key === 'ArrowRight' ? 1 : ids.length - 1)) % ids.length]; renderWords();
+    $(`#words [data-w="${word}"]`).focus();
+  });
+
   function renderSources() { $('#fuenteslist').innerHTML = C.fuentes.map((f) => `<li>${esc(f)}</li>`).join(''); }
 
   function renderAll() {
     if (playingBtn) { player.pause(); playingBtn = null; }
     $('#chclip').dataset.key = '';
-    renderMonth(); renderPeople(); renderTheory(); renderMatrix(); renderDefs(); renderQuiz(); renderPlanner(); renderEcon(); renderSources();
+    renderMonth(); renderPeople(); renderTheory(); renderMatrix(); renderDefs(); renderQuiz(); renderPlanner(); renderEcon(); renderSources(); renderSitemap(); renderWords();
   }
   applyLang();
 }

@@ -129,6 +129,51 @@ window.CONTENT = {
   },
 
   // ¿ES TURISMO? Cada lectura de la clase, con una voz de Huetamo.
+  // MAPA DEL SITIO (sección "Sobre el proyecto")
+  mapa: [
+    { href: '#casas', es: ['Las casas solas', 'Desliza los meses. En diciembre, toca una casa.'], en: ['The empty houses', 'Slide through the months. In December, tap a house.'] },
+    { href: '#voces', es: ['Escucha las voces', 'Las entrevistas, en clips cortos.'], en: ['Listen to the voices', 'The interviews, in short clips.'] },
+    { href: '#palabras', es: ['Una palabra, muchos sentidos', 'Volver, reconectar, nostalgia, vacaciones.'], en: ['One word, many meanings', 'Going back, reconnecting, nostalgia, vacation.'] },
+    { href: '#turismo', es: ['¿Se puede ser turista en tu propia tierra?', 'Las lecturas de la clase, con una voz de Huetamo.'], en: ['Can you be a tourist in your own land?', 'Class readings, each with a voice from Huetamo.'] },
+    { href: '#ser', es: ['¿Ser o visitar?', 'Quién es turista, persona por persona. Y tu propio quiz.'], en: ['To be, or to visit?', 'Who is a tourist, person by person. Plus your own quiz.'] },
+    { href: '#huetano', es: ['#HuetAño', 'Gastar en Huetamo todo el año.'], en: ['#HuetAño', 'Spend in Huetamo all year long.'] },
+    { href: '#fuentes', es: ['Fuentes', 'Lecturas, datos y entrevistas.'], en: ['Sources', 'Readings, data and interviews.'] }
+  ],
+
+  // PALABRAS CLAVE. Cada palabra, con lo que significa para cada persona (nuestra lectura) y su voz.
+  // marcar: raíces de palabras que se resaltan en las citas del sitio.
+  palabras: [
+    { id: 'volver', es: 'volver', en: 'going back',
+      marcar: 'regres\\p{L}*|volver|vuelv\\p{L}*|llegamos|llegan|come back|go back|going back',
+      sentidos: [
+        { quien: 'madre', clip: 'madre-sola', es: 'Volver es llenar la casa que pasa el año sola.', en: 'Going back means filling the house that sits empty all year.' },
+        { quien: 'segunda', clip: 'prima-casa', es: 'Volver es visitar la tierra de sus papás y sentirse en casa.', en: 'Going back means visiting her parents’ land and feeling at home.' },
+        { quien: 'novuelve', clip: 'tio-26', es: 'Volver es imposible desde hace 26 años.', en: 'Going back has been impossible for 26 years.' },
+        { quien: 'tia', cita: 'rentada', es: 'Volver es lo que hacen los demás. Ella se queda, cuida y recibe.', en: 'Going back is what others do. She stays, looks after things and receives them.' }
+      ] },
+    { id: 'reconectar', es: 'reconectar', en: 'reconnecting',
+      marcar: 'reconect\\p{L}*|reconnect\\p{L}*|ra[ií]ces|roots|conect\\p{L}*|connect\\p{L}*',
+      sentidos: [
+        { quien: 'segunda', clip: 'prima-ellos', es: 'Reconectar con raíces que conoce por las historias de sus papás.', en: 'Reconnecting with roots she knows from her parents’ stories.' },
+        { quien: 'madre', clip: 'madre-uchepos', es: 'Reconectar por la comida. Hasta los uchepos cambian de nombre en Estados Unidos.', en: 'Reconnecting through food. Even uchepos get a new name in the US.' },
+        { quien: 'novuelve', clip: 'tio-ninez', es: 'Reconectar solo con la memoria: la calle, los amigos, el río.', en: 'Reconnecting only through memory: the street, friends, the river.' }
+      ] },
+    { id: 'nostalgia', es: 'nostalgia', en: 'nostalgia',
+      marcar: 'nostalgi\\p{L}*|ayer|me acuerdo|recuerd\\p{L}*|extrañ\\p{L}*|childhood|niñez|yesterday|remember',
+      sentidos: [
+        { quien: 'novuelve', clip: 'tio-ayer', es: 'Nostalgia de un pueblo que ya cambió. Lo recuerda como si fuera ayer.', en: 'Nostalgia for a town that has already changed. He remembers it like yesterday.' },
+        { quien: 'madre', clip: 'madre-feria', es: 'Nostalgia que se vuelve fiesta: la feria, los bailes, la música.', en: 'Nostalgia that turns into a party: the feria, the dances, the music.' },
+        { quien: 'segunda', clip: 'prima-afuera', es: 'Sin recuerdos de niña allá. A veces se siente de afuera.', en: 'No childhood memories there. Sometimes she feels like an outsider.' }
+      ] },
+    { id: 'vacaciones', es: 'vacaciones', en: 'vacation',
+      marcar: 'vacaciones|vacation\\p{L}*',
+      sentidos: [
+        { quien: 'padre', clip: 'padre-vacaciones', es: 'Vacaciones en su propio pueblo.', en: 'A vacation in his own hometown.' },
+        { quien: 'madre', clip: 'madre-calles', es: 'El pueblo se arregla para los que llegan.', en: 'The town dresses up for those arriving.' },
+        { quien: 'tia', cita: 'economia', es: 'Para quien vive ahí, las vacaciones de otros suben los precios.', en: 'For those who live there, other people’s vacations raise prices.' }
+      ] }
+  ],
+
   teoria: [
     { autor: 'Urry y Larsen (2011)', clip: 'madre-calles',
       es: ['La mirada turística', 'El lugar se arregla para ser visto por quienes vienen de fuera.'],

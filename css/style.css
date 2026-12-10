@@ -363,3 +363,56 @@ dialog{max-height:92vh;overflow:auto}
   .chip small{font-size:9.5px}
   .fhouse[data-id="tia"]{left:8% !important}.fhouse[data-id="rentada"]{left:91.5% !important}
 }
+
+/* ---------- hero: the paradox ---------- */
+.hero{padding:8px 0 40px;max-width:980px}
+.kicker{margin:0 0 10px;font-weight:700;color:var(--gold);letter-spacing:.02em}
+.paradox{font-size:clamp(46px,8.5vw,104px);line-height:.98;letter-spacing:-.02em;margin:0 0 20px}
+.paradox em{font-style:normal;color:var(--pink);display:block}
+.lede.big{font-size:clamp(19px,2.2vw,24px);max-width:760px;color:var(--cream);margin-bottom:24px}
+.hero .btn{font-size:17px;padding:0 22px;min-height:50px}
+.scenetitle{font-size:clamp(28px,4vw,40px);margin-top:12px}
+
+/* ---------- about + site map ---------- */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+.abouttext p{font-size:1.1em;max-width:640px}
+.abouttext .note{font-size:14px}
+.sitemap{background:var(--night);color:var(--cream);border-radius:22px;padding:22px 22px 12px}
+.sitemap h3{color:var(--gold)}
+.sitemap ol{list-style:none;margin:0;padding:0}
+.sitemap a{display:flex;gap:14px;align-items:flex-start;padding:10px 6px;border-radius:12px;text-decoration:none;color:var(--cream)}
+.sitemap a:hover,.sitemap a:focus-visible{background:#2a2236}
+.smn{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:var(--night);font-weight:700}
+.sitemap strong{display:block;font-family:Rubik,sans-serif;font-weight:500;font-size:18px}
+.sml{display:block;font-size:14px;color:#c9c0d6}
+@media (max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- key words ---------- */
+mark.kw{color:inherit;border-radius:4px;padding:0 3px;border-bottom:3px solid}
+.kw-volver{background:rgba(255,209,102,.32);border-color:#e0a800}
+.kw-reconectar{background:rgba(31,181,168,.28);border-color:#1fb5a8}
+.kw-nostalgia{background:rgba(155,107,255,.28);border-color:#9b6bff}
+.kw-vacaciones{background:rgba(255,79,163,.26);border-color:#ff4fa3}
+.words{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 22px}
+.word{min-height:56px;padding:0 24px;border-radius:30px;border:3px solid;font-family:Rubik,sans-serif;font-weight:700;font-size:22px;color:var(--ink)}
+.word.kw-volver{border-color:#e0a800}.word.kw-reconectar{border-color:#1fb5a8}.word.kw-nostalgia{border-color:#9b6bff}.word.kw-vacaciones{border-color:#ff4fa3}
+.word[aria-selected=true]{color:var(--night);box-shadow:0 4px 0 var(--ink)}
+.word[aria-selected=true].kw-volver{background:#ffd166}.word[aria-selected=true].kw-reconectar{background:#5fd3c8}.word[aria-selected=true].kw-nostalgia{background:#c3a6ff}.word[aria-selected=true].kw-vacaciones{background:#ff8fc4}
+.word[aria-selected=true]::before{content:'● ';font-size:.7em;vertical-align:middle}
+.wordpanel{background:var(--night);color:var(--cream);border-radius:22px;padding:22px 24px}
+.wbig{margin:0 0 14px;font-family:Rubik,sans-serif;font-weight:700;font-size:clamp(36px,6vw,64px);line-height:1}
+.wbig mark{padding:0 8px}
+.senses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.sense{background:#262033;border-radius:16px;padding:16px;border-top:5px solid var(--c,#6d6478)}
+.sense.t-vive{--c:var(--teal)}.sense.t-regresa{--c:var(--gold)}.sense.t-segunda{--c:var(--pink)}.sense.t-novuelve{--c:#a79fb2}
+.shead strong{font-family:Rubik,sans-serif;font-size:19px}
+.shead small{font-size:13px;font-weight:700;color:var(--night);background:var(--c);border-radius:8px;padding:2px 8px;margin-left:4px}
+.smean{margin:8px 0 12px;font-size:1.05em}
+.sense .tq{background:#1b1624}
+.wordpanel .note{color:#a79fb2;margin:14px 0 0}
+.voces mark.kw,.wordpanel mark.kw,.night mark.kw{color:var(--cream)}
+@media (max-width:700px){
+  .top .links{grid-template-columns:repeat(6,minmax(0,1fr)) !important}
+  .top .links a{font-size:12px;padding:4px 1px}
+  .word{font-size:19px;padding:0 18px;min-height:50px}
+}
