@@ -17,3 +17,7 @@ Huetamo, Michoacán fills up once a year, when families come back from the US in
 - **Interview with someone who can't go back:** no name, no photo, no identifying details. That card is built to show a dark house instead of a photo.
 
 The site is plain HTML/CSS/JS with no build step. It's served by GitHub Pages from the `main` branch.
+
+## Pantalla de entrada (globo)
+
+`intro.html` es el globo que sale primero. Se abre encima del sitio y se quita al tocar Huetamo o "Saltar". Si alguien entra con un enlace a una sección (por ejemplo `#voces`), el globo no sale. El mapa está en `assets/countries-110m.json`.

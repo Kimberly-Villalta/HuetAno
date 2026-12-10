@@ -436,3 +436,6 @@ mark.kw{color:inherit;border-radius:4px;padding:0 3px;border-bottom:3px solid}
 .mtab{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
 .mtab[aria-selected="true"]{background:var(--ink);color:var(--cream)}
 .mpanel p{margin:0 0 10px;line-height:1.5}
+#intro{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;background:#0a0820;transition:opacity .6s}
+#intro.out{opacity:0;pointer-events:none}
+html.intro-on,html.intro-on body{overflow:hidden}

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261210c">
+<link rel="stylesheet" href="css/style.css?v=20261210d">
 </head>
 <body>
 <a class="skip" href="#casas" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
@@ -203,7 +203,23 @@
 
 <div id="confetti" aria-hidden="true"></div>
 
-<script src="js/content.js?v=20261210c"></script>
-<script src="js/app.js?v=20261210c"></script>
+<iframe id="intro" src="intro.html?v=20261210d" title="Entrada: globo con Huetamo" hidden></iframe>
+<script>
+(function () {
+  var f = document.getElementById('intro');
+  if (location.hash) { f.remove(); return; }
+  f.hidden = false; document.documentElement.classList.add('intro-on');
+  function done() {
+    if (!f.isConnected) return;
+    f.classList.add('out'); document.documentElement.classList.remove('intro-on');
+    window.scrollTo(0, 0);
+    setTimeout(function () { f.remove(); var m = document.getElementById('casas'); if (m) { m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); } }, 600);
+  }
+  addEventListener('message', function (e) { if (e.data === 'huetano-enter') done(); });
+  f.addEventListener('load', function () { try { f.contentWindow.focus(); } catch (e) {} });
+})();
+</script>
+<script src="js/content.js?v=20261210d"></script>
+<script src="js/app.js?v=20261210d"></script>
 </body>
 </html>
