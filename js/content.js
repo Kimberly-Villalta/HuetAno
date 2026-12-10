@@ -182,7 +182,7 @@ window.CONTENT = {
           es: 'El curso lo dice de los españoles con el turismo. En diciembre, los paisanos también son espectadores de su propio pueblo.', en: 'The course says it of Spaniards and tourism. In December, paisanos are also spectators of their own town.' }
       ],
       sentidos: [
-        { quien: 'novuelve', clip: 'tio-ayer', es: 'Nostalgia de un pueblo que ya cambió. Lo recuerda como si fuera ayer.', en: 'Nostalgia for a town that has already changed. He remembers it like yesterday.' },
+        { quien: 'novuelve', clip: 'tio-ayer', es: 'Lleva 34 años en Estados Unidos y 26 sin volver. Lo recuerda como si fuera ayer.', en: 'He has lived 34 years in the US and 26 without going back. He remembers it like yesterday.' },
         { quien: 'madre', clip: 'madre-feria', es: 'Nostalgia que se vuelve fiesta: la feria, los bailes, la música.', en: 'Nostalgia that turns into a party: the feria, the dances, the music.' },
         { quien: 'segunda', clip: 'prima-afuera', es: 'Sin recuerdos de niña allá. A veces se siente de afuera.', en: 'No childhood memories there. Sometimes she feels like an outsider.' }
       ] },
