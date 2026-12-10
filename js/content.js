@@ -133,8 +133,7 @@ window.CONTENT = {
   mapa: [
     { href: '#casas', es: ['Las casas solas', 'Desliza los meses. En diciembre, toca una casa.'], en: ['The empty houses', 'Slide through the months. In December, tap a house.'] },
     { href: '#voces', es: ['Escucha las voces', 'Las entrevistas, en clips cortos.'], en: ['Listen to the voices', 'The interviews, in short clips.'] },
-    { href: '#palabras', es: ['Una palabra, muchos sentidos', 'Volver, reconectar, nostalgia, vacaciones.'], en: ['One word, many meanings', 'Going back, reconnecting, nostalgia, vacation.'] },
-    { href: '#turismo', es: ['¿Se puede ser turista en tu propia tierra?', 'Las lecturas de la clase, con una voz de Huetamo.'], en: ['Can you be a tourist in your own land?', 'Class readings, each with a voice from Huetamo.'] },
+    { href: '#palabras', es: ['Una palabra, muchos sentidos', 'Volver, reconectar, nostalgia y vacaciones, con las lecturas de clase.'], en: ['One word, many meanings', 'Going back, reconnecting, nostalgia and vacation, with the class readings.'] },
     { href: '#ser', es: ['¿Ser o visitar?', 'Quién es turista, persona por persona. Y tu propio quiz.'], en: ['To be, or to visit?', 'Who is a tourist, person by person. Plus your own quiz.'] },
     { href: '#huetano', es: ['#HuetAño', 'Gastar en Huetamo todo el año.'], en: ['#HuetAño', 'Spend in Huetamo all year long.'] },
     { href: '#fuentes', es: ['Fuentes', 'Lecturas, datos y entrevistas.'], en: ['Sources', 'Readings, data and interviews.'] }
@@ -145,6 +144,13 @@ window.CONTENT = {
   palabras: [
     { id: 'volver', es: 'volver', en: 'going back',
       marcar: 'regres\\p{L}*|volver|vuelv\\p{L}*|llegamos|llegan|come back|go back|going back',
+      lecturas: [
+        { autor: 'Urry y Larsen, The Tourist Gaze 3.0, p. 4', cita: 'There is intention to return ‘home’ within a relatively short period of time.',
+          tr: 'Hay intención de regresar “a casa” en un tiempo relativamente corto.',
+          es: 'El turista siempre piensa volver a casa. Pero cuando regresas a Huetamo en diciembre, ¿cuál es la casa?', en: 'A tourist always plans to go back home. But when you return to Huetamo in December, which one is home?' },
+        { autor: 'El País, “Los turistas siempre son los otros” (2026)', cita: '',
+          es: 'Nadie se siente turista: el turista siempre es el otro. En Huetamo, el paisano tampoco se ve como turista.', en: 'Nobody feels like a tourist: the tourist is always someone else. In Huetamo, the paisano doesn’t see himself as one either.' }
+      ],
       sentidos: [
         { quien: 'madre', clip: 'madre-sola', es: 'Volver es llenar la casa que pasa el año sola.', en: 'Going back means filling the house that sits empty all year.' },
         { quien: 'segunda', clip: 'prima-casa', es: 'Volver es visitar la tierra de sus papás y sentirse en casa.', en: 'Going back means visiting her parents’ land and feeling at home.' },
@@ -153,6 +159,13 @@ window.CONTENT = {
       ] },
     { id: 'reconectar', es: 'reconectar', en: 'reconnecting',
       marcar: 'reconect\\p{L}*|reconnect\\p{L}*|ra[ií]ces|roots|conect\\p{L}*|connect\\p{L}*',
+      lecturas: [
+        { autor: 'Culler, “The Semiotics of Tourism”', cita: 'The tourist is interested in everything as a sign of itself.',
+          tr: 'Al turista le interesa todo como signo de sí mismo.',
+          es: 'Para reconectar, la comida, la música y los objetos se vuelven señales de “lo nuestro”. Los uchepos se vuelven “tamales de elote”; las playeras dicen “raíces”.', en: 'To reconnect, food, music and objects become signs of “ours.” Uchepos become “corn tamales”; T-shirts say “roots.”' },
+        { autor: 'Crouch, “Flirting with Space”', cita: '',
+          es: 'El turismo se vive con el cuerpo: se come, se baila, se escucha. Por eso reconectar pasa por la comida y la música.', en: 'Tourism is lived with the body: eating, dancing, listening. That’s why reconnecting goes through food and music.' }
+      ],
       sentidos: [
         { quien: 'segunda', clip: 'prima-ellos', es: 'Reconectar con raíces que conoce por las historias de sus papás.', en: 'Reconnecting with roots she knows from her parents’ stories.' },
         { quien: 'madre', clip: 'madre-uchepos', es: 'Reconectar por la comida. Hasta los uchepos cambian de nombre en Estados Unidos.', en: 'Reconnecting through food. Even uchepos get a new name in the US.' },
@@ -160,6 +173,14 @@ window.CONTENT = {
       ] },
     { id: 'nostalgia', es: 'nostalgia', en: 'nostalgia',
       marcar: 'nostalgi\\p{L}*|ayer|me acuerdo|recuerd\\p{L}*|extrañ\\p{L}*|childhood|niñez|yesterday|remember',
+      lecturas: [
+        { autor: 'Urry y Larsen, The Tourist Gaze 3.0, p. 15', cita: 'Tourism results from a basic binary division between the ordinary/everyday and the extraordinary.',
+          tr: 'El turismo nace de una división básica entre lo ordinario/cotidiano y lo extraordinario.',
+          es: 'Para quien se fue, el pueblo de todos los días se volvió extraordinario. La nostalgia guarda el Huetamo de antes.', en: 'For those who left, the everyday town became extraordinary. Nostalgia keeps the Huetamo of before.' },
+        { autor: 'Medina, descripción del curso', cita: 'consumers of their own identity, spectators of themselves',
+          tr: 'consumidores de su propia identidad, espectadores de sí mismos',
+          es: 'El curso lo dice de los españoles con el turismo. En diciembre, los paisanos también son espectadores de su propio pueblo.', en: 'The course says it of Spaniards and tourism. In December, paisanos are also spectators of their own town.' }
+      ],
       sentidos: [
         { quien: 'novuelve', clip: 'tio-ayer', es: 'Nostalgia de un pueblo que ya cambió. Lo recuerda como si fuera ayer.', en: 'Nostalgia for a town that has already changed. He remembers it like yesterday.' },
         { quien: 'madre', clip: 'madre-feria', es: 'Nostalgia que se vuelve fiesta: la feria, los bailes, la música.', en: 'Nostalgia that turns into a party: the feria, the dances, the music.' },
@@ -167,6 +188,15 @@ window.CONTENT = {
       ] },
     { id: 'vacaciones', es: 'vacaciones', en: 'vacation',
       marcar: 'vacaciones|vacation\\p{L}*',
+      lecturas: [
+        { autor: 'Graburn, “Tourism: The Sacred Journey”', cita: 'functionally and symbolically equivalent to other institutions that humans use to embellish and add meaning to their lives',
+          tr: 'equivalente, en su función y su símbolo, a otras instituciones que los humanos usan para adornar y darle sentido a su vida',
+          es: 'Las vacaciones son un tiempo especial que se espera todo el año. Para los paisanos, ese tiempo es diciembre en Huetamo.', en: 'Vacation is special time you wait for all year. For paisanos, that time is December in Huetamo.' },
+        { autor: 'Berlanga, Bienvenido Mr. Marshall (1953)', cita: '',
+          es: 'Como en la película, el pueblo se arregla para recibir a los que llegan: “arreglan las calles, adornan las calles”.', en: 'Like in the film, the town dresses up to welcome those arriving: “they fix the streets, they decorate the streets.”' },
+        { autor: 'Mazorra-Rodríguez, Nofre y García Ruiz (2026)', cita: '',
+          es: 'En Madrid el turismo saca a los vecinos. En Huetamo, los turistas son los que se fueron, y los precios suben cuando llegan.', en: 'In Madrid, tourism pushes residents out. In Huetamo, the tourists are the ones who left, and prices rise when they arrive.' }
+      ],
       sentidos: [
         { quien: 'padre', clip: 'padre-vacaciones', es: 'Vacaciones en su propio pueblo.', en: 'A vacation in his own hometown.' },
         { quien: 'madre', clip: 'madre-calles', es: 'El pueblo se arregla para los que llegan.', en: 'The town dresses up for those arriving.' },
@@ -287,6 +317,10 @@ window.CONTENT = {
     'El Huache Calentano [@elhuachecalentanooficial]. Publicación de Instagram, 4 mayo 2024.',
     'Ettinger McEnulty, Catherine Rose, Salvador García Espinosa y Juan Alberto Bedolla Arroyo. “Vivienda, identidad y migración en Michoacán.” Uaricha, vol. 2, núm. 6, 2005, pp. 54-64.',
     '“Expo Feria Huetamo 2025: ¿Qué artistas darán concierto HOY 27 de diciembre en Michoacán?” La Mejor, 27 dic. 2025.',
+    'Berlanga, Luis García, director. Bienvenido Mr. Marshall. 1953.',
+    'Crouch, David. “Flirting with Space: Tourism Geographies as Sensuous/Expressive Practices.” Seductions of Place, editado por Carolyn Cartier y Alan A. Lew, Routledge, 2005.',
+    '“Los turistas siempre son los otros.” El País, 1 jul. 2026.',
+    'Medina, Alberto. Descripción del curso. In the Eyes of Another: Tourism and National Identity in Contemporary Spain, Columbia University, otoño 2026.',
     'Graburn, Nelson H. H. “Tourism: The Sacred Journey.” Hosts and Guests: The Anthropology of Tourism, editado por Valene L. Smith, U of Pennsylvania P, 2012.',
     'Hernández, César. “¡Ora Coch@s! De Michoacán Pa’l World: El Huache Calentano Playeras & Recuerditos.” Changoonga, 23 ene. 2021.',
     'Hirai, Shinji. “La nostalgia. Emociones y significados en la migración trasnacional.” Nueva Antropología, vol. 27, núm. 81, 2014, pp. 77-94.',

@@ -245,23 +245,6 @@
   $('#vnext').addEventListener('click', () => stepPeople(1));
 
   /* ---------- tourism theory ---------- */
-  function renderTheory() {
-    $('#theory').innerHTML = C.teoria.map((t, k) => {
-      const [title, idea] = t[lang];
-      let ev = '';
-      if (t.clip) {
-        const c = allClips[t.clip], owner = ownerOf(c);
-        ev = `<ul class="clips one">${clipHTML(c, whoLabel(owner || story('madre')))}</ul>`;
-      } else if (t.cita === 'economia') {
-        ev = `<blockquote class="tq">“${hl(C.citaEconomia[lang])}”<span>— ${esc(whoLabel(story('tia')))}</span></blockquote>`;
-      }
-      return `<article class="tcard"><span class="tnum" aria-hidden="true">${k + 1}</span><p class="tauthor">${esc(t.autor)}</p><h3>${esc(title)}</h3><p class="tidea">${esc(idea)}</p>
-        <p class="tin">${T('En Huetamo', 'In Huetamo')}</p>${ev}</article>`;
-    }).join('');
-  }
-
-  /* ---------- ser o visitar: the tourist chart ---------- */
-  const MARK = { s: ['✓', 'Sí', 'Yes', 'yes'], n: ['✕', 'No', 'No', 'no'], m: ['~', 'Más o menos', 'Partly', 'part'], x: ['—', 'No puede viajar', 'Can’t travel', 'cant'] };
   function renderMatrix() {
     const M = C.matriz, crit = M.criterios[lang];
     const head = `<tr><th scope="col"><span class="sr">${T('Criterio', 'Criterion')}</span></th>${M.personas.map((p) => `<th scope="col"><span class="pname">${esc(p[lang][0])}</span><span class="prole">${esc(p[lang][1])}</span></th>`).join('')}</tr>`;
@@ -341,14 +324,17 @@
   function renderWords() {
     $('#words').innerHTML = C.palabras.map((w) => `<button type="button" role="tab" class="word kw-${w.id}" data-w="${w.id}" aria-selected="${w.id === word}">${esc(w[lang])}</button>`).join('');
     const w = C.palabras.find((x) => x.id === word);
-    $('#wordpanel').innerHTML = `<p class="wbig"><mark class="kw kw-${w.id}">${esc(w[lang])}</mark></p><ul class="senses">${w.sentidos.map((x) => {
+    const lect = (w.lecturas || []).map((l) => `<article class="lect"><p class="lauth">${esc(l.autor)}</p>${l.cita ? `<blockquote class="lq">“${esc(l.cita)}”${lang === 'es' && l.tr ? `<span class="ltr">“${esc(l.tr)}”</span>` : ''}</blockquote>` : ''}<p class="lidea">${esc(l[lang])}</p></article>`).join('');
+    $('#wordpanel').innerHTML = `<p class="wbig"><mark class="kw kw-${w.id}">${esc(w[lang])}</mark></p>
+      <h3 class="ptitle">${T('Lo que dicen las lecturas de clase', 'What the class readings say')}</h3><div class="lects">${lect}</div>
+      <h3 class="ptitle">${T('Lo que dicen las voces', 'What the voices say')}</h3><ul class="senses">${w.sentidos.map((x) => {
       const p = story(x.quien);
       let ev = '';
       if (x.clip) ev = `<ul class="clips one">${clipHTML(allClips[x.clip])}</ul>`;
       else if (x.cita === 'economia') ev = `<blockquote class="tq">“${hl(C.citaEconomia[lang])}”</blockquote>`;
       else if (x.cita) ev = `<blockquote class="tq">“${hl(story(x.cita).cita[lang])}”</blockquote>`;
       return `<li class="sense t-${p.tipo}"><div class="shead"><strong>${esc(p.etiqueta[lang])}</strong> <small>${esc(p.gen[lang])}</small></div><p class="smean">${esc(x[lang])}</p>${ev}</li>`;
-    }).join('')}</ul><p class="note">${T('Las frases cortas son nuestra lectura; las citas son sus palabras.', 'The short lines are our reading; the quotes are their words.')}</p>`;
+    }).join('')}</ul><p class="note">${T('Las frases cortas son nuestra lectura. Las citas son palabras de los autores y de las personas entrevistadas; las traducciones del inglés son nuestras.', 'The short lines are our reading. The quotes are the authors’ and interviewees’ own words.')}</p>`;
   }
   $('#words').addEventListener('click', (e) => { const b = e.target.closest('.word'); if (!b) return; word = b.dataset.w; renderWords(); });
   $('#words').addEventListener('keydown', (e) => {
@@ -363,7 +349,7 @@
   function renderAll() {
     if (playingBtn) { player.pause(); playingBtn = null; }
     $('#chclip').dataset.key = '';
-    renderMonth(); renderPeople(); renderTheory(); renderMatrix(); renderDefs(); renderQuiz(); renderPlanner(); renderEcon(); renderSources(); renderSitemap(); renderWords();
+    renderMonth(); renderPeople(); renderMatrix(); renderDefs(); renderQuiz(); renderPlanner(); renderEcon(); renderSources(); renderSitemap(); renderWords();
   }
   applyLang();
 }
