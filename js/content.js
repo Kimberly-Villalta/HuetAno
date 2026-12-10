@@ -204,31 +204,6 @@ window.CONTENT = {
       ] }
   ],
 
-  teoria: [
-    { autor: 'Urry y Larsen (2011)', clip: 'madre-calles',
-      es: ['La mirada turística', 'El lugar se arregla para ser visto por quienes vienen de fuera.'],
-      en: ['The tourist gaze', 'A place gets dressed up to be looked at by people from outside.'] },
-    { autor: 'Graburn (2012)', clip: 'padre-vacaciones',
-      es: ['El viaje como tiempo especial', 'Viajar es una pausa fuera de la rutina de todos los días.'],
-      en: ['Travel as special time', 'A trip is a pause outside everyday routine.'] },
-    { autor: 'Culler (1988)', clip: 'madre-uchepos',
-      es: ['Las cosas como signos', 'El turista lee la comida, los objetos y los lugares como signos de una cultura. Hasta los uchepos se traducen.'],
-      en: ['Things as signs', 'Tourists read food, objects and places as signs of a culture. Even uchepos get translated.'] },
-    { autor: 'Hirai (2014)', clip: 'tio-ayer',
-      es: ['La nostalgia', 'El migrante guarda en la memoria un pueblo que ya cambió.'],
-      en: ['Nostalgia', 'Migrants keep in memory a town that has already changed.'] },
-    { autor: 'Huang, Ramshaw y Norman (2016)', clip: 'prima-ellos',
-      es: ['¿Regreso a casa o turismo?', 'Para la segunda generación, la tierra de sus papás es más un destino que un hogar.'],
-      en: ['Homecoming or tourism?', 'For the second generation, their parents’ land is more a destination than a home.'] },
-    { autor: 'Mazorra-Rodríguez, Nofre y García Ruiz (2026)', cita: 'economia',
-      es: ['Turistificación', 'En Madrid el turismo saca a los vecinos. En Huetamo los turistas son los que se fueron, y los precios suben cuando llegan.'],
-      en: ['Touristification', 'In Madrid, tourism pushes residents out. In Huetamo, the tourists are the ones who left, and prices rise when they arrive.'] },
-    { autor: 'Etapa 1 · Wiest (1973)', clip: 'tio-26',
-      es: ['¿Quién puede viajar?', 'Regresar depende de los documentos migratorios. No todos pueden ser turistas.'],
-      en: ['Who gets to travel?', 'Going back depends on immigration papers. Not everyone gets to be a tourist.'] }
-  ],
-
-  // ¿ES TURISTA? La definición de Urry y Larsen aplicada a cada voz. s = sí, n = no, m = más o menos, x = no puede viajar
   matriz: {
     criterios: {
       es: ['Viaja fuera de donde vive', 'Se queda poco tiempo', 'Piensa regresar a su casa en otro lugar', 'Vive Huetamo como algo extraordinario, no de todos los días'],

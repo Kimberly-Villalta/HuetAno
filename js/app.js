@@ -244,7 +244,8 @@
   $('#vprev').addEventListener('click', () => stepPeople(-1));
   $('#vnext').addEventListener('click', () => stepPeople(1));
 
-  /* ---------- tourism theory ---------- */
+  /* ---------- ser o visitar: the tourist chart ---------- */
+  const MARK = { s: ['✓', 'Sí', 'Yes', 'yes'], n: ['✕', 'No', 'No', 'no'], m: ['~', 'Más o menos', 'Partly', 'part'], x: ['—', 'No puede viajar', 'Can’t travel', 'cant'] };
   function renderMatrix() {
     const M = C.matriz, crit = M.criterios[lang];
     const head = `<tr><th scope="col"><span class="sr">${T('Criterio', 'Criterion')}</span></th>${M.personas.map((p) => `<th scope="col"><span class="pname">${esc(p[lang][0])}</span><span class="prole">${esc(p[lang][1])}</span></th>`).join('')}</tr>`;
